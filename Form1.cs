@@ -1,0 +1,578 @@
+﻿using FirebirdSql.Data.FirebirdClient;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace CursedWork
+{
+    public partial class Form1 : Form
+    {
+        //ссылки на sql-функции для CRUD
+        private OperationWitchStudent instructionsStudent = new OperationWitchStudent();
+        private OperationWitchTeacher instructionsTeacher = new OperationWitchTeacher();
+        private OperationWitchGroup   instructionsGroup   = new OperationWitchGroup();
+        /*private OperationWitchExams instructionsExams = new OperationWitchExams();
+        private OperationWitchSheldue instructionsSheldue = new OperationWitchSheldue();
+        */
+
+        //Функциональные глобальные переменные
+        public int id_e = 0;
+        public int id_s = 0;
+
+        public int id_teach = 0;
+        public int id_stud = 0;
+        public string date_lesson = "";
+        public string theme = "";
+        public string Miss = " ";
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+        
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            //задание максимальных занчений textbox-полей для заполнения данных
+            StudentLastName.MaxLength = 50;
+            StudentName.MaxLength = 50;
+            StudentPatronymic.MaxLength = 50;
+            StudentPhone.MaxLength = 11;
+            TeacherLastName.MaxLength = 50;
+            TeacherName.MaxLength = 50;
+            TeacherPatronymic.MaxLength = 50;
+            TeacherPhone.MaxLength = 11;
+            GroupLabel.MaxLength = 50;
+            //Загрузка данных в comboBox(GroupsSelection) из таблицы GROUPS
+            //в разделе Ученики
+            //OperationWitchGroup opGroup = new OperationWitchGroup();
+            //opGroup.GetTableGroup(GroupsSelection);
+            //OperationWitchGroup instructionsGroup = new OperationWitchGroup();
+            instructionsGroup.GetTableGroup(GroupsSelection);
+        }
+
+        public static Image ToImage(byte[] data)
+        {
+            if (data == null)
+            {
+                return null;
+            }
+            Image img;
+            using (MemoryStream stream = new MemoryStream(data))
+            {
+                using (Image temp = Image.FromStream(stream))
+                {
+                    img = new Bitmap(temp);
+                }
+            }
+            return img;
+        }
+
+        //
+        // Вкладка со студентами
+        //
+        private void buttonFillStudent_Click(object sender, EventArgs e)
+        {
+            instructionsStudent.FillTableStudent(TableForStudent);
+            TableForStudent.Columns[2].HeaderText = "Имя";
+            TableForStudent.Columns[3].HeaderText = "Фамилия";
+            TableForStudent.Columns[4].HeaderText = "Отчетство";
+            TableForStudent.Columns[5].HeaderText = "Год рождения";
+            TableForStudent.Columns[6].HeaderText = "Класс";
+            TableForStudent.Columns[7].HeaderText = "Номер телефона";
+            foreach (DataGridViewColumn column in TableForStudent.Columns)
+            {
+                column.SortMode = DataGridViewColumnSortMode.NotSortable;
+            }
+            panelAddStudent.Enabled = true;
+            DeleteStudent.Enabled = true;
+            CreateStudentButton.Enabled = true;
+        }
+
+        private void TableForStudent_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                if (SQLConnect.Connections == null)
+                {
+                    SQLConnect.Connect();
+                }
+
+                SQLConnect.Connections.Open();
+
+                // Считываем из таблицы ID
+                string id = TableForStudent.CurrentRow.Cells[0].Value.ToString();
+
+                FbCommand cmd1 = new FbCommand("select PHOTO from STUDENTS where ID = " + id, SQLConnect.Connections);
+                FbDataReader reader = cmd1.ExecuteReader();
+                if (reader.Read())
+                {
+                    byte[] byteBLOBData = (byte[])reader["PHOTO"];
+                    pictureBoxStudent.Image = ToImage(byteBLOBData);
+                }
+                SQLConnect.Connections.Close();
+            }
+            catch (Exception) {
+                MessageBox.Show("вне индекса");
+                SQLConnect.Connections.Close();
+            }
+        }
+
+        private void CreateStudentButton_Click(object sender, EventArgs e)
+        {
+            if (StudentLastName.Text != "" && StudentName.Text != "" && StudentPatronymic.Text != "" && StudentPhone.Text.Length == 11 && openFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    if (StudentPhone.Text[0] == '8' && StudentPhone.Text[1] == '9')
+                    {
+                        instructionsStudent.UploadInStudent(StudentName.Text, StudentLastName.Text, StudentPatronymic.Text, StudentBirthday.Value, GroupsSelection, StudentPhone.Text, openFileDialog1);
+                        instructionsStudent.FillTableStudent(TableForStudent);
+                        StudentLastName.Text = "";
+                        StudentName.Text = "";
+                        StudentPatronymic.Text = "";
+                        StudentPhone.Text = "";
+                        MessageBox.Show("Ученик успешно добавлен");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Номер должен начинаться с 89... !");
+                    }
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Проверьте ввод данных");
+                    throw;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Не все данные введены");
+            }
+        }
+
+        private void DeleteStudent_Click(object sender, EventArgs e)
+        {
+            buttonFillStudent.Enabled = false;
+            DeleteStudent.Enabled = false;
+            CreateStudentButton.Enabled = false;
+            panelAddStudent.Enabled = false;
+            buttonDelCancelStudent.Enabled = true;
+            TableForStudent.CellMouseClick += TableForStudent_MouseClick;
+            GuideMessageLabel.Text = "* Нажмите на строку, которую хотите удалить    * Нажмите Отменить для отмены удаления";
+            GuideMessageLabel.Visible = true;
+        }
+
+        private void TableForStudent_MouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            //!!!!ВАЖНО!!!!
+            //ДОПОЛНИТЬ КОГДА БУДУТ ОПЕРАЦИИ НАД ЭКЗАМЕНАМИ,ЖУРНАЛОМ И ОЦЕНКАМИ
+            //ВО ИЗБЕЖАНИИ МЁРТВЫХ ДУШ И МУСОРА В ТАБЛИЦАХ
+
+            // Проверка: клик не по заголовку и в пределах данных
+            if (e.RowIndex < 0 || e.RowIndex >= TableForStudent.Rows.Count)
+                return;
+
+            // Получаем строку
+            DataGridViewRow row = TableForStudent.Rows[e.RowIndex];
+            // Предполагается, что ID — это первая колонка (индекс 0)
+            if (row.Cells[0].Value == null || !int.TryParse(row.Cells[0].Value.ToString(), out int studentId))
+            {
+                MessageBox.Show("Не удалось определить ID студента.");
+                return;
+            }
+
+            var result = MessageBox.Show(
+                "Вы уверены, что хотите удалить этого студента?",
+                "Подтверждение удаления",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                // Удаление из БД
+                instructionsStudent.DeleteStudentData(studentId);
+                instructionsStudent.FillTableStudent(TableForStudent);
+
+                MessageBox.Show("Студент успешно удалён!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при удалении студента:\n{ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                buttonFillStudent.Enabled = true;
+                DeleteStudent.Enabled = true;
+                CreateStudentButton.Enabled = true;
+                panelAddStudent.Enabled = true;
+                buttonDelCancelStudent.Enabled = false;
+                TableForStudent.CellMouseClick -= TableForStudent_MouseClick;
+                GuideMessageLabel.Text = "_empty";
+                GuideMessageLabel.Visible = false;
+            }
+            
+        }
+
+        private void buttonDelCancelStudent_Click(object sender, EventArgs e)
+        {
+            buttonFillStudent.Enabled = true;
+            DeleteStudent.Enabled = true;
+            CreateStudentButton.Enabled = true;
+            panelAddStudent.Enabled = true;
+            buttonDelCancelStudent.Enabled = false;
+            TableForStudent.CellMouseClick -= TableForStudent_MouseClick;
+            GuideMessageLabel.Text = "_empty";
+            GuideMessageLabel.Visible = false;
+        }
+
+        //Вкладка с учителями
+        private void buttonFillTeacher_Click(object sender, EventArgs e)
+        {
+            instructionsTeacher.FillTableTeacher(TableForTeacher);
+            TableForTeacher.Columns[2].HeaderText = "Имя";
+            TableForTeacher.Columns[3].HeaderText = "Фамилия";
+            TableForTeacher.Columns[4].HeaderText = "Отчетство";
+            TableForTeacher.Columns[5].HeaderText = "Специализация";
+            TableForTeacher.Columns[6].HeaderText = "Номер телефона";
+            foreach (DataGridViewColumn column in TableForTeacher.Columns)
+            {
+                column.SortMode = DataGridViewColumnSortMode.NotSortable;
+            }
+            panelAddTeacher.Enabled = true;
+            DeleteTeacher.Enabled = true;
+            CreateTeacherButton.Enabled = true;
+        }
+
+        private void TableForTeacher_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                if (SQLConnect.Connections == null)
+                {
+                    SQLConnect.Connect();
+                }
+
+                SQLConnect.Connections.Open();
+
+                // Считываем из таблицы ID
+                string id = TableForTeacher.CurrentRow.Cells[0].Value.ToString();
+
+                FbCommand cmd1 = new FbCommand("select PHOTO from TEACHERS where ID = " + id, SQLConnect.Connections);
+                FbDataReader reader = cmd1.ExecuteReader();
+                if (reader.Read())
+                {
+                    byte[] byteBLOBData = (byte[])reader["PHOTO"];
+                    pictureBoxTeacher.Image = ToImage(byteBLOBData);
+                }
+                SQLConnect.Connections.Close();
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("вне индекса");
+                SQLConnect.Connections.Close();
+            }
+        }
+
+        private void CreateTeacherButton_Click(object sender, EventArgs e)
+        {
+            if (TeacherLastName.Text != "" && TeacherName.Text != "" && TeacherPatronymic.Text != "" && TeacherPhone.Text.Length == 11 && openFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    if (TeacherPhone.Text[0] == '8' && TeacherPhone.Text[1] == '9')
+                    {
+                        instructionsTeacher.UploadInTeacher(TeacherName.Text, TeacherLastName.Text, TeacherPatronymic.Text, SpecializationSelection, TeacherPhone.Text, openFileDialog1);
+                        instructionsTeacher.FillTableTeacher(TableForTeacher);
+                        TeacherLastName.Text = "";
+                        TeacherName.Text = "";
+                        TeacherPatronymic.Text = "";
+                        TeacherPhone.Text = "";
+                        MessageBox.Show("Учитель успешно добавлен");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Номер должен начинаться с 89... !");
+                    }
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Проверьте ввод данных");
+                    throw;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Не все данные введены");
+            }
+        }
+
+        private void DeleteTeacher_Click(object sender, EventArgs e)
+        {
+            buttonFillTeacher.Enabled = false;
+            DeleteTeacher.Enabled = false;
+            CreateTeacherButton.Enabled = false;
+            panelAddTeacher.Enabled = false;
+            buttonDelCancelTeacher.Enabled = true;
+            TableForTeacher.CellMouseClick += TableForTeacher_MouseClick;
+            GuideMessageLabel.Text = "* Нажмите на строку, которую хотите удалить    * Нажмите Отменить для отмены удаления";
+            GuideMessageLabel.Visible = true;
+        }
+
+        private void TableForTeacher_MouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            //!!!!ВАЖНО!!!!
+            //ДОПОЛНИТЬ КОГДА БУДУТ ОПЕРАЦИИ НАД ЭКЗАМЕНАМИ,ЖУРНАЛОМ И ОЦЕНКАМИ
+            //ВО ИЗБЕЖАНИИ МЁРТВЫХ ДУШ И МУСОРА В ТАБЛИЦАХ
+
+            // Проверка: клик не по заголовку и в пределах данных
+            if (e.RowIndex < 0 || e.RowIndex >= TableForTeacher.Rows.Count)
+                return;
+
+            // Получаем строку
+            DataGridViewRow row = TableForTeacher.Rows[e.RowIndex];
+            // Предполагается, что ID — это первая колонка (индекс 0)
+            if (row.Cells[0].Value == null || !int.TryParse(row.Cells[0].Value.ToString(), out int teacherId))
+            {
+                MessageBox.Show("Не удалось определить ID учителя.");
+                return;
+            }
+
+            var result = MessageBox.Show(
+                "Вы уверены, что хотите удалить этого учителя?",
+                "Подтверждение удаления",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                // Удаление из БД
+                instructionsTeacher.DeleteTeacherData(teacherId);
+                instructionsTeacher.FillTableTeacher(TableForTeacher);
+
+                MessageBox.Show("Учитель успешно удалён!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при удалении учителя:\n{ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                buttonFillTeacher.Enabled = true;
+                DeleteTeacher.Enabled = true;
+                CreateTeacherButton.Enabled = true;
+                panelAddTeacher.Enabled = true;
+                buttonDelCancelTeacher.Enabled = false;
+                TableForTeacher.CellMouseClick -= TableForTeacher_MouseClick;
+                GuideMessageLabel.Text = "_empty";
+                GuideMessageLabel.Visible = false;
+            }
+
+        }
+
+        private void buttonDelCancelTeacher_Click(object sender, EventArgs e)
+        {
+            buttonFillTeacher.Enabled = true;
+            DeleteTeacher.Enabled = true;
+            CreateTeacherButton.Enabled = true;
+            panelAddTeacher.Enabled = true;
+            buttonDelCancelTeacher.Enabled = false;
+            TableForTeacher.CellMouseClick -= TableForTeacher_MouseClick;
+            GuideMessageLabel.Text = "_empty";
+            GuideMessageLabel.Visible = false;
+        }
+
+        //
+        // Вкладка с группами
+        //
+        private void buttonFillGroup_Click(object sender, EventArgs e)
+        {
+            instructionsGroup.FillTableGroup(TableForGroup);
+            TableForGroup.Columns[1].HeaderText = "Группа";
+            foreach (DataGridViewColumn column in TableForGroup.Columns)
+            {
+                column.SortMode = DataGridViewColumnSortMode.NotSortable;
+            }
+            //panelAddTeacher.Enabled = true;
+            DeleteGroup.Enabled = true;
+            CreateGroupButton.Enabled = true;
+            GroupLabel.Enabled = true;
+            //buttonDelCancelGroup.Enabled = true;
+        }
+
+        private void CreateGroupButton_Click(object sender, EventArgs e)
+        {
+            if (GroupLabel.Text != "")
+            {
+                instructionsGroup.UploadInGroup(GroupLabel.Text);
+                instructionsGroup.FillTableGroup(TableForGroup);
+                instructionsGroup.GetTableGroup(GroupsSelection);
+                GroupLabel.Text = "";
+                MessageBox.Show("Группа успешно добавлена");
+            } 
+            else
+            {
+                MessageBox.Show("Не все данные введены");
+            }
+
+        }
+
+        private void TableForGroup_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                if (SQLConnect.Connections == null)
+                {
+                    SQLConnect.Connect();
+                }
+
+                string id = TableForGroup.CurrentRow.Cells[0].Value.ToString();
+
+                instructionsGroup.GetStudentsFromGroupID(TableStudentsFromGroup, id);
+                TableStudentsFromGroup.Columns[1].HeaderText = "Фамилия";
+                TableStudentsFromGroup.Columns[2].HeaderText = "Имя";
+                TableStudentsFromGroup.Columns[3].HeaderText = "Отчетство";
+
+                SQLConnect.Connections.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                SQLConnect.Connections.Close();
+            }
+        }
+
+        private void DeleteGroup_Click(object sender, EventArgs e)
+        {
+            buttonFillGroup.Enabled = false;
+            DeleteGroup.Enabled = false;
+            CreateGroupButton.Enabled = false;
+            GroupLabel.Enabled = false;
+            TableStudentsFromGroup.Enabled = false;
+            buttonDelCancelGroup.Enabled = true;
+            TableForGroup.CellMouseClick += TableForGroup_MouseClick;
+            GuideMessageLabel.Text = "* Нажмите на строку, которую хотите удалить    * Нажмите Отменить для отмены удаления";
+            GuideMessageLabel.Visible = true;
+        }
+
+        private void TableForGroup_MouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= TableForGroup.Rows.Count)
+                return;
+
+            // Получаем строку
+            DataGridViewRow row = TableForGroup.Rows[e.RowIndex];
+            if (row.Cells[0].Value == null || !int.TryParse(row.Cells[0].Value.ToString(), out int groupId))
+            {
+                MessageBox.Show("Не удалось определить ID группы.");
+                return;
+            }
+
+            var result = MessageBox.Show(
+                "Вы уверены, что хотите удалить эту группу?",
+                "Подтверждение удаления",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                // Проверка, есть ли ученики в этой группе
+                if (instructionsGroup.IsGroupInUse(groupId))
+                {
+                    MessageBox.Show(
+                        "Невозможно удалить группу: в ней числятся ученики.\n" +
+                        "Сначала переведите или удалите всех учеников из этой группы.",
+                        "Удаление запрещено",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+                    return;
+                }
+
+                // Удаление из БД
+                instructionsGroup.DeleteGroupData(groupId);
+                instructionsGroup.FillTableGroup(TableForGroup);
+                instructionsGroup.GetTableGroup(GroupsSelection);
+
+                MessageBox.Show("Группа успешно удалёна!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при удалении группы:\n{ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                buttonFillGroup.Enabled = true;
+                DeleteGroup.Enabled = true;
+                CreateGroupButton.Enabled = true;
+                GroupLabel.Enabled = true;
+                TableStudentsFromGroup.Enabled = true;
+                buttonDelCancelGroup.Enabled = false;
+                TableForGroup.CellMouseClick -= TableForGroup_MouseClick;
+                GuideMessageLabel.Text = "_empty";
+                GuideMessageLabel.Visible = false;
+            }
+
+        }
+
+        private void buttonDelCancelGroup_Click(object sender, EventArgs e)
+        {
+            buttonFillGroup.Enabled = true;
+            DeleteGroup.Enabled = true;
+            CreateGroupButton.Enabled = true;
+            GroupLabel.Enabled = true;
+            buttonDelCancelGroup.Enabled = false;
+            TableForGroup.CellMouseClick -= TableForGroup_MouseClick;
+            GuideMessageLabel.Text = "_empty";
+            GuideMessageLabel.Visible = false;
+        }
+
+        private void ChangeStudentGroupButton_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                //TeacherLesson.Enabled = true;
+                //StudentLesson.Enabled = true;
+                //buttonAddLesson.Visible = false;
+                //StudentLesson.Enabled = false;
+                //labelControl.Text = "Выберите учителя который ведёт занятие...";
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Что-то пошло не так!");
+                throw;
+            }
+        }
+
+        private void TeacherLesson_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            try
+            {
+                //id_teach = (int)TeacherLesson[0, e.RowIndex].Value;
+                //StudentLesson.Enabled = true;
+                //TeacherLesson.Enabled = false;
+                //labelControl.Text = "Запомнил учителя, выберите студента...";
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Что-то пошло не так!");
+                throw;
+            }
+        }
+    }
+}

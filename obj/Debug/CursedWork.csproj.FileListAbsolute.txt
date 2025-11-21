@@ -1,0 +1,16 @@
+D:\DatabaseCursedWork\CursedWork\obj\Debug\CursedWork.csproj.AssemblyReference.cache
+D:\DatabaseCursedWork\CursedWork\obj\Debug\CursedWork.Properties.Resources.resources
+D:\DatabaseCursedWork\CursedWork\obj\Debug\CursedWork.csproj.GenerateResource.cache
+D:\DatabaseCursedWork\CursedWork\obj\Debug\CursedWork.csproj.CoreCompileInputs.cache
+D:\DatabaseCursedWork\CursedWork\bin\Debug\CursedWork.exe.config
+D:\DatabaseCursedWork\CursedWork\bin\Debug\CursedWork.exe
+D:\DatabaseCursedWork\CursedWork\bin\Debug\CursedWork.pdb
+D:\DatabaseCursedWork\CursedWork\bin\Debug\FirebirdSql.Data.FirebirdClient.dll
+D:\DatabaseCursedWork\CursedWork\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+D:\DatabaseCursedWork\CursedWork\bin\Debug\System.Threading.Tasks.Extensions.dll
+D:\DatabaseCursedWork\CursedWork\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+D:\DatabaseCursedWork\CursedWork\bin\Debug\System.Threading.Tasks.Extensions.xml
+D:\DatabaseCursedWork\CursedWork\obj\Debug\CursedWork.csproj.CopyComplete
+D:\DatabaseCursedWork\CursedWork\obj\Debug\CursedWork.exe
+D:\DatabaseCursedWork\CursedWork\obj\Debug\CursedWork.pdb
+D:\DatabaseCursedWork\CursedWork\obj\Debug\CursedWork.Form1.resources
