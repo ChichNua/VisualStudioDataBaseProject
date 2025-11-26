@@ -140,5 +140,22 @@ namespace CursedWork
             DeleteGroup.ExecuteNonQuery();
             SQLConnect.Connections.Close();
         }
+
+
+        public void ChangeGroupOfStudent(int studentId, int newGroupId)
+        {
+            CheckConnection();
+            SQLConnect.Connections.Open();
+
+            FbCommand updateCmd = new FbCommand(
+                "UPDATE STUDENTS SET GROUP_ID = @newGroupId WHERE ID = @studentId",
+                SQLConnect.Connections
+            );
+            updateCmd.Parameters.AddWithValue("@newGroupId", newGroupId);
+            updateCmd.Parameters.AddWithValue("@studentId", studentId);
+            updateCmd.ExecuteNonQuery();
+
+            SQLConnect.Connections.Close();
+        }
     }
 }

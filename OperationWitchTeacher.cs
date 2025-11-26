@@ -15,6 +15,7 @@ namespace CursedWork
     class OperationWitchTeacher
     {
         private DataTable TeacherTable = new DataTable();
+        private DataTable TeacherComboBox = new DataTable();
 
         public void CheckConnection()
         {
@@ -108,6 +109,28 @@ namespace CursedWork
             FbCommand DeleteTeacher = new FbCommand($"delete from teachers where teachers.id = {id_t}", SQLConnect.Connections);
             DeleteTeacher.CommandType = CommandType.Text;
             DeleteTeacher.ExecuteNonQuery();
+            SQLConnect.Connections.Close();
+        }
+
+        public void GetTableTeacher(ComboBox TeachersSelection)
+        {
+            CheckConnection();
+            SQLConnect.Connections.Open();
+            TeacherComboBox.Clear();
+            FbCommand GetTable = new FbCommand(
+                "SELECT ID, LASTNAME || ' ' || NAME || ' ' || PATRONYMIC AS LABEL from TEACHERS ORDER BY id ASC;",
+                SQLConnect.Connections
+            );
+            GetTable.CommandType = CommandType.Text;
+            FbDataReader ReadDate = GetTable.ExecuteReader();
+            TeacherComboBox.Load(ReadDate);
+            TeachersSelection.DataSource = TeacherComboBox;
+
+            // Устанавливаем источник данных
+            TeachersSelection.DataSource = TeacherComboBox;
+            TeachersSelection.DisplayMember = "LABEL";
+            TeachersSelection.ValueMember = "ID";
+
             SQLConnect.Connections.Close();
         }
     }

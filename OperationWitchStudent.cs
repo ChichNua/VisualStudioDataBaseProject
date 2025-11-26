@@ -19,6 +19,7 @@ namespace CursedWork
         private DataTable StudentTable = new DataTable();
         private DataTable StudentKr = new DataTable();
         private DataTable helperStud = new DataTable();
+        private DataTable StudentComboBox = new DataTable();
 
         public void CheckConnection()
         {
@@ -114,6 +115,34 @@ namespace CursedWork
             FbCommand DeleteStudent = new FbCommand($"delete from students where students.id = {id_s}", SQLConnect.Connections);
             DeleteStudent.CommandType = CommandType.Text;
             DeleteStudent.ExecuteNonQuery();
+            SQLConnect.Connections.Close();
+        }
+
+        public void GetStudentForJournal(ComboBox StudentSelectionForJournal, int groupId)
+        {
+            CheckConnection();
+            SQLConnect.Connections.Open();
+            StudentComboBox.Clear();
+
+            FbCommand GetTable = new FbCommand(@"
+                SELECT 
+                    ID,
+                    LASTNAME || ' ' || NAME || ' ' || PATRONYMIC AS STUDENT_FIO
+                FROM STUDENTS 
+                WHERE GROUP_ID = @groupId 
+                ORDER BY LASTNAME, NAME ASC
+            ", SQLConnect.Connections);
+
+            GetTable.Parameters.AddWithValue("@groupId", groupId);
+            GetTable.CommandType = CommandType.Text;
+
+            FbDataReader ReadDate = GetTable.ExecuteReader();
+            StudentComboBox.Load(ReadDate);
+
+            StudentSelectionForJournal.DataSource = StudentComboBox;
+            StudentSelectionForJournal.DisplayMember = "STUDENT_FIO";
+            StudentSelectionForJournal.ValueMember = "ID";
+
             SQLConnect.Connections.Close();
         }
     }

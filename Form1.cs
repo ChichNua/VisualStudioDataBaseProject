@@ -18,19 +18,21 @@ namespace CursedWork
         private OperationWitchStudent instructionsStudent = new OperationWitchStudent();
         private OperationWitchTeacher instructionsTeacher = new OperationWitchTeacher();
         private OperationWitchGroup   instructionsGroup   = new OperationWitchGroup();
+        private OperationWitchSubject instructionsSubject = new OperationWitchSubject();
+        private OperationWitchJournal instructionsJournal = new OperationWitchJournal();
         /*private OperationWitchExams instructionsExams = new OperationWitchExams();
         private OperationWitchSheldue instructionsSheldue = new OperationWitchSheldue();
         */
 
         //Функциональные глобальные переменные
-        public int id_e = 0;
-        public int id_s = 0;
+        public string table_update_groupID = "";
+        public int table_update_journalID = 0;
 
-        public int id_teach = 0;
-        public int id_stud = 0;
-        public string date_lesson = "";
-        public string theme = "";
-        public string Miss = " ";
+        //public int id_teach = 0;
+        //public int id_stud = 0;
+        //public string date_lesson = "";
+        //public string theme = "";
+        //public string Miss = " ";
 
         public Form1()
         {
@@ -39,7 +41,7 @@ namespace CursedWork
         
         private void Form1_Load(object sender, EventArgs e)
         {
-            //задание максимальных занчений textbox-полей для заполнения данных
+            //Задание максимальных занчений textbox-полей для заполнения данных
             StudentLastName.MaxLength = 50;
             StudentName.MaxLength = 50;
             StudentPatronymic.MaxLength = 50;
@@ -49,12 +51,15 @@ namespace CursedWork
             TeacherPatronymic.MaxLength = 50;
             TeacherPhone.MaxLength = 11;
             GroupLabel.MaxLength = 50;
-            //Загрузка данных в comboBox(GroupsSelection) из таблицы GROUPS
-            //в разделе Ученики
-            //OperationWitchGroup opGroup = new OperationWitchGroup();
-            //opGroup.GetTableGroup(GroupsSelection);
-            //OperationWitchGroup instructionsGroup = new OperationWitchGroup();
+            SubjectLabel.MaxLength = 50;
+            //Загрузка данных в comboBox из DB
             instructionsGroup.GetTableGroup(GroupsSelection);
+            instructionsGroup.GetTableGroup(GroupSelectionForSubject);
+            instructionsTeacher.GetTableTeacher(TeacherSelectionForSubject);
+            instructionsGroup.GetTableGroup(ChangeGroupSelection);
+            instructionsGroup.GetTableGroup(JournalGroupComboBox);
+            //Установка переключателей по группам в журнале и экзамене
+            JournalGroupComboBox.SelectedIndexChanged += JournalGroupComboBox_SelectedIndexChanged;
         }
 
         public static Image ToImage(byte[] data)
@@ -75,7 +80,7 @@ namespace CursedWork
         }
 
         //
-        // Вкладка со студентами
+        // Students
         //
         private void buttonFillStudent_Click(object sender, EventArgs e)
         {
@@ -235,7 +240,9 @@ namespace CursedWork
             GuideMessageLabel.Visible = false;
         }
 
-        //Вкладка с учителями
+        //
+        // Teachers
+        //
         private void buttonFillTeacher_Click(object sender, EventArgs e)
         {
             instructionsTeacher.FillTableTeacher(TableForTeacher);
@@ -293,6 +300,7 @@ namespace CursedWork
                     {
                         instructionsTeacher.UploadInTeacher(TeacherName.Text, TeacherLastName.Text, TeacherPatronymic.Text, SpecializationSelection, TeacherPhone.Text, openFileDialog1);
                         instructionsTeacher.FillTableTeacher(TableForTeacher);
+                        instructionsTeacher.GetTableTeacher(TeacherSelectionForSubject);
                         TeacherLastName.Text = "";
                         TeacherName.Text = "";
                         TeacherPatronymic.Text = "";
@@ -340,7 +348,6 @@ namespace CursedWork
 
             // Получаем строку
             DataGridViewRow row = TableForTeacher.Rows[e.RowIndex];
-            // Предполагается, что ID — это первая колонка (индекс 0)
             if (row.Cells[0].Value == null || !int.TryParse(row.Cells[0].Value.ToString(), out int teacherId))
             {
                 MessageBox.Show("Не удалось определить ID учителя.");
@@ -361,6 +368,7 @@ namespace CursedWork
                 // Удаление из БД
                 instructionsTeacher.DeleteTeacherData(teacherId);
                 instructionsTeacher.FillTableTeacher(TableForTeacher);
+                instructionsTeacher.GetTableTeacher(TeacherSelectionForSubject);
 
                 MessageBox.Show("Учитель успешно удалён!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -395,7 +403,7 @@ namespace CursedWork
         }
 
         //
-        // Вкладка с группами
+        // Groups
         //
         private void buttonFillGroup_Click(object sender, EventArgs e)
         {
@@ -405,11 +413,10 @@ namespace CursedWork
             {
                 column.SortMode = DataGridViewColumnSortMode.NotSortable;
             }
-            //panelAddTeacher.Enabled = true;
             DeleteGroup.Enabled = true;
             CreateGroupButton.Enabled = true;
             GroupLabel.Enabled = true;
-            //buttonDelCancelGroup.Enabled = true;
+            ChangeStudentGroupButton.Enabled = true;
         }
 
         private void CreateGroupButton_Click(object sender, EventArgs e)
@@ -418,7 +425,11 @@ namespace CursedWork
             {
                 instructionsGroup.UploadInGroup(GroupLabel.Text);
                 instructionsGroup.FillTableGroup(TableForGroup);
+
                 instructionsGroup.GetTableGroup(GroupsSelection);
+                instructionsGroup.GetTableGroup(GroupSelectionForSubject);
+                instructionsGroup.GetTableGroup(ChangeGroupSelection);
+                instructionsGroup.GetTableGroup(JournalGroupComboBox);
                 GroupLabel.Text = "";
                 MessageBox.Show("Группа успешно добавлена");
             } 
@@ -444,6 +455,8 @@ namespace CursedWork
                 TableStudentsFromGroup.Columns[1].HeaderText = "Фамилия";
                 TableStudentsFromGroup.Columns[2].HeaderText = "Имя";
                 TableStudentsFromGroup.Columns[3].HeaderText = "Отчетство";
+
+                table_update_groupID = id;
 
                 SQLConnect.Connections.Close();
             }
@@ -507,7 +520,11 @@ namespace CursedWork
                 // Удаление из БД
                 instructionsGroup.DeleteGroupData(groupId);
                 instructionsGroup.FillTableGroup(TableForGroup);
+
                 instructionsGroup.GetTableGroup(GroupsSelection);
+                instructionsGroup.GetTableGroup(GroupSelectionForSubject);
+                instructionsGroup.GetTableGroup(ChangeGroupSelection);
+                instructionsGroup.GetTableGroup(JournalGroupComboBox);
 
                 MessageBox.Show("Группа успешно удалёна!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -546,11 +563,18 @@ namespace CursedWork
         {
             try
             {
-                //TeacherLesson.Enabled = true;
-                //StudentLesson.Enabled = true;
-                //buttonAddLesson.Visible = false;
-                //StudentLesson.Enabled = false;
-                //labelControl.Text = "Выберите учителя который ведёт занятие...";
+                buttonFillGroup.Enabled = false;
+                DeleteGroup.Enabled = false;
+                CreateGroupButton.Enabled = false;
+                GroupLabel.Enabled = false;
+                buttonDelCancelGroup.Enabled = false;
+
+                panel3.Visible = true;
+                TableStudentsFromGroup.BackgroundColor = Color.FromArgb(255, 100, 100); 
+
+                TableStudentsFromGroup.CellMouseClick += ChangeStudentGroup_MouseClick;
+                GuideMessageLabel.Text = "Выберите группу и нажмите на ученика в таблице";
+                GuideMessageLabel.Visible = true;
             }
             catch (Exception)
             {
@@ -559,20 +583,315 @@ namespace CursedWork
             }
         }
 
-        private void TeacherLesson_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+
+        private void ChangeStudentGroup_MouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            // Проверка: клик не по заголовку и в пределах данных
+            if (e.RowIndex < 0 || e.RowIndex >= TableStudentsFromGroup.Rows.Count)
+                return;
+
+            // Получаем строку
+            DataGridViewRow row = TableStudentsFromGroup.Rows[e.RowIndex];
+            if (row.Cells[0].Value == null || !int.TryParse(row.Cells[0].Value.ToString(), out int studentId))
+            {
+                MessageBox.Show("Не удалось определить ID студента.");
+                return;
+            }
+
+            var result = MessageBox.Show(
+                "Вы уверены, что хотите сменить группу этого студента?",
+                "Подтверждение смены?",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+            if (result != DialogResult.Yes)
+            {
+                buttonFillGroup.Enabled = true;
+                DeleteGroup.Enabled = true;
+                CreateGroupButton.Enabled = true;
+                GroupLabel.Enabled = true;
+
+                panel3.Visible = false;
+                TableStudentsFromGroup.BackgroundColor = SystemColors.AppWorkspace;
+
+                TableStudentsFromGroup.CellMouseClick -= ChangeStudentGroup_MouseClick;
+                GuideMessageLabel.Text = "_empty";
+                GuideMessageLabel.Visible = false;
+                return;
+            }
+
+            if (ChangeGroupSelection.SelectedValue == null ||
+                ChangeGroupSelection.SelectedValue == DBNull.Value)
+            {
+                MessageBox.Show("Не выбрана группа для перевода.", "Ошибка",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int newGroupId = Convert.ToInt32(ChangeGroupSelection.SelectedValue);
+
+            try
+            {
+                // Смена группы через sql-запрос
+                instructionsGroup.ChangeGroupOfStudent(studentId, newGroupId);
+
+                MessageBox.Show("Группа студента изменена!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при смене группы:\n{ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                buttonFillGroup.Enabled = true;
+                DeleteGroup.Enabled = true;
+                CreateGroupButton.Enabled = true;
+                GroupLabel.Enabled = true;
+
+                panel3.Visible = false;
+                TableStudentsFromGroup.BackgroundColor = SystemColors.AppWorkspace;
+
+                instructionsGroup.GetStudentsFromGroupID(TableStudentsFromGroup, table_update_groupID);
+
+                TableStudentsFromGroup.CellMouseClick -= ChangeStudentGroup_MouseClick;
+                GuideMessageLabel.Text = "_empty";
+                GuideMessageLabel.Visible = false;
+            }
+
+        }
+
+        //
+        // Subjects
+        //
+        private void buttonFillSubject_Click(object sender, EventArgs e)
+        {
+            instructionsSubject.FillTableSubject(TableForSubject);
+            TableForSubject.Columns[1].HeaderText = "Группа";
+            TableForSubject.Columns[2].HeaderText = "ФИО преподавателя";
+            TableForSubject.Columns[3].HeaderText = "Занятие";
+            foreach (DataGridViewColumn column in TableForSubject.Columns)
+            {
+                column.SortMode = DataGridViewColumnSortMode.NotSortable;
+            }
+            panelAddSubject.Enabled = true;
+            DeleteSubject.Enabled = true;
+            CreateSubjectButton.Enabled = true;
+            SubjectLabel.Enabled = true;
+        }
+
+        private void CreateSubjectButton_Click(object sender, EventArgs e)
+        {
+            if (SubjectLabel.Text != "")
+            {
+                try
+                {
+                    instructionsSubject.UploadInSubject(GroupSelectionForSubject, TeacherSelectionForSubject, SubjectLabel.Text);
+                    instructionsSubject.FillTableSubject(TableForSubject);
+                    SubjectLabel.Text = "";
+                    MessageBox.Show("Дисциплина успешно добавлена");
+                    
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Проверьте ввод данных");
+                    throw;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Не все данные введены");
+            }
+        }
+
+        private void DeleteSubject_Click(object sender, EventArgs e)
+        {
+            buttonFillSubject.Enabled = false;
+            DeleteSubject.Enabled = false;
+            CreateSubjectButton.Enabled = false;
+            SubjectLabel.Enabled = false;
+            panelAddSubject.Enabled = false;
+            buttonDelCancelSubject.Enabled = true;
+            TableForSubject.CellMouseClick += TableForSubject_MouseClick;
+            GuideMessageLabel.Text = "* Нажмите на строку, которую хотите удалить    * Нажмите Отменить для отмены удаления";
+            GuideMessageLabel.Visible = true;
+        }
+
+        private void TableForSubject_MouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= TableForSubject.Rows.Count)
+                return;
+
+            // Получаем строку
+            DataGridViewRow row = TableForSubject.Rows[e.RowIndex];
+            if (row.Cells[0].Value == null || !int.TryParse(row.Cells[0].Value.ToString(), out int subjectId))
+            {
+                MessageBox.Show("Не удалось определить ID дисциплины.");
+                return;
+            }
+
+            var result = MessageBox.Show(
+                "Вы уверены, что хотите удалить дисциплину?",
+                "Подтверждение удаления",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                // Удаление из БД
+                instructionsSubject.DeleteSubjectData(subjectId);
+                instructionsSubject.FillTableSubject(TableForSubject);
+
+                MessageBox.Show("Дисциплина успешно удалёна!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при удалении дисциплины:\n{ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                buttonFillSubject.Enabled = true;
+                DeleteSubject.Enabled = true;
+                CreateSubjectButton.Enabled = true;
+                panelAddSubject.Enabled = true;
+                TableForSubject.CellMouseClick -= TableForSubject_MouseClick;
+                GuideMessageLabel.Text = "_empty";
+                GuideMessageLabel.Visible = false;
+            }
+
+        }
+
+        private void buttonDelCancelSubject_Click(object sender, EventArgs e)
+        {
+            buttonFillSubject.Enabled = true;
+            DeleteSubject.Enabled = true;
+            CreateSubjectButton.Enabled = true;
+            SubjectLabel.Enabled = true;
+            panelAddSubject.Enabled = true;
+            buttonDelCancelSubject.Enabled = false;
+            TableForSubject.CellMouseClick -= TableForSubject_MouseClick;
+            GuideMessageLabel.Text = "_empty";
+            GuideMessageLabel.Visible = false;
+        }
+
+        //
+        // Journal
+        //
+        private void JournalGroupComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // Проверяем, что выбрано корректное значение
+            if (JournalGroupComboBox.SelectedValue == null)
+                return;
+
+            // Получаем ID выбранной группы
+            object selectedValue = JournalGroupComboBox.SelectedValue;
+            if (selectedValue == DBNull.Value)
+                return;
+
+            int groupId = Convert.ToInt32(selectedValue);
+            table_update_journalID = groupId;
+
+            instructionsJournal.FillTableJournal(TableForJournal, groupId);
+            TableForJournal.Columns[1].HeaderText = "ФИО ученика";
+            TableForJournal.Columns[2].HeaderText = "Дисциплина";
+            TableForJournal.Columns[3].HeaderText = "ФИО преподавателя";
+            TableForJournal.Columns[4].HeaderText = "Дата";
+            TableForJournal.Columns[5].HeaderText = "Отсутствие";
+
+            instructionsSubject.GetSubjectForJournal(SubjectSelectionForJournal, groupId);
+            instructionsStudent.GetStudentForJournal(StudentSelectionForJournal, groupId);
+
+            panelAddJournal.Enabled = true;
+            CreateJournalButton.Enabled = true;
+            DeleteJournal.Enabled = true;
+        }
+
+        private void CreateJournalButton_Click(object sender, EventArgs e)
         {
             try
             {
-                //id_teach = (int)TeacherLesson[0, e.RowIndex].Value;
-                //StudentLesson.Enabled = true;
-                //TeacherLesson.Enabled = false;
-                //labelControl.Text = "Запомнил учителя, выберите студента...";
+                instructionsJournal.UploadInJournal(SubjectSelectionForJournal, StudentSelectionForJournal, DateOfJournal, AbsenceCheckBox);
+                instructionsJournal.FillTableJournal(TableForJournal, table_update_journalID);
+                AbsenceCheckBox.Checked = false;
+                MessageBox.Show("Запись в журнале добавлена");
+
             }
             catch (Exception)
             {
-                MessageBox.Show("Что-то пошло не так!");
+                MessageBox.Show("Проверьте ввод данных");
                 throw;
             }
+        }
+
+        private void DeleteJournal_Click(object sender, EventArgs e)
+        {
+            DeleteJournal.Enabled = false;
+            CreateJournalButton.Enabled = false;
+            panelAddJournal.Enabled = false;
+            buttonDelCancelJournal.Enabled = true;
+            TableForJournal.CellMouseClick += TableForJournal_MouseClick;
+            GuideMessageLabel.Text = "* Нажмите на строку, которую хотите удалить    * Нажмите Отменить для отмены удаления";
+            GuideMessageLabel.Visible = true;
+        }
+
+        private void TableForJournal_MouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= TableForJournal.Rows.Count)
+                return;
+
+            // Получаем строку
+            DataGridViewRow row = TableForJournal.Rows[e.RowIndex];
+            if (row.Cells[0].Value == null || !int.TryParse(row.Cells[0].Value.ToString(), out int journalId))
+            {
+                MessageBox.Show("Не удалось определить ID журнальной строки.");
+                return;
+            }
+
+            var result = MessageBox.Show(
+                "Вы уверены, что хотите удалить журнальную строку?",
+                "Подтверждение удаления",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                // Удаление из БД
+                instructionsJournal.DeleteJournalData(journalId);
+                instructionsJournal.FillTableJournal(TableForJournal, table_update_journalID);
+
+                MessageBox.Show("Строка успешно удалёна!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при удалении строки:\n{ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                DeleteJournal.Enabled = true;
+                CreateJournalButton.Enabled = true;
+                panelAddJournal.Enabled = true;
+                buttonDelCancelJournal.Enabled = false;
+                TableForJournal.CellMouseClick -= TableForJournal_MouseClick;
+                GuideMessageLabel.Text = "_empty";
+                GuideMessageLabel.Visible = false;
+            }
+
+        }
+
+        private void buttonDelCancelJournal_Click(object sender, EventArgs e)
+        {
+            DeleteJournal.Enabled = true;
+            CreateJournalButton.Enabled = true;
+            panelAddJournal.Enabled = true;
+            buttonDelCancelJournal.Enabled = false;
+            TableForJournal.CellMouseClick -= TableForJournal_MouseClick;
+            GuideMessageLabel.Text = "_empty";
+            GuideMessageLabel.Visible = false;
         }
     }
 }

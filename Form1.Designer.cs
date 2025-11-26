@@ -74,6 +74,8 @@ namespace CursedWork
             this.pictureBoxTeacher = new System.Windows.Forms.PictureBox();
             this.TableForTeacher = new System.Windows.Forms.DataGridView();
             this.tabPage5 = new System.Windows.Forms.TabPage();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.ChangeGroupSelection = new System.Windows.Forms.ComboBox();
             this.ChangeStudentGroupButton = new System.Windows.Forms.Button();
             this.label16 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
@@ -87,7 +89,34 @@ namespace CursedWork
             this.TableStudentsFromGroup = new System.Windows.Forms.DataGridView();
             this.TableForGroup = new System.Windows.Forms.DataGridView();
             this.tabPage6 = new System.Windows.Forms.TabPage();
+            this.buttonDelCancelSubject = new System.Windows.Forms.Button();
+            this.DeleteSubject = new System.Windows.Forms.Button();
+            this.CreateSubjectButton = new System.Windows.Forms.Button();
+            this.panelAddSubject = new System.Windows.Forms.Panel();
+            this.label19 = new System.Windows.Forms.Label();
+            this.label18 = new System.Windows.Forms.Label();
+            this.label17 = new System.Windows.Forms.Label();
+            this.SubjectLabel = new System.Windows.Forms.TextBox();
+            this.TeacherSelectionForSubject = new System.Windows.Forms.ComboBox();
+            this.GroupSelectionForSubject = new System.Windows.Forms.ComboBox();
+            this.buttonFillSubject = new System.Windows.Forms.Button();
+            this.TableForSubject = new System.Windows.Forms.DataGridView();
             this.tabPage7 = new System.Windows.Forms.TabPage();
+            this.buttonDelCancelJournal = new System.Windows.Forms.Button();
+            this.DeleteJournal = new System.Windows.Forms.Button();
+            this.JournalGroupComboBox = new System.Windows.Forms.ComboBox();
+            this.label21 = new System.Windows.Forms.Label();
+            this.CreateJournalButton = new System.Windows.Forms.Button();
+            this.label20 = new System.Windows.Forms.Label();
+            this.panelAddJournal = new System.Windows.Forms.Panel();
+            this.label24 = new System.Windows.Forms.Label();
+            this.DateOfJournal = new System.Windows.Forms.DateTimePicker();
+            this.AbsenceCheckBox = new System.Windows.Forms.CheckBox();
+            this.label23 = new System.Windows.Forms.Label();
+            this.StudentSelectionForJournal = new System.Windows.Forms.ComboBox();
+            this.label22 = new System.Windows.Forms.Label();
+            this.SubjectSelectionForJournal = new System.Windows.Forms.ComboBox();
+            this.TableForJournal = new System.Windows.Forms.DataGridView();
             this.tabPage8 = new System.Windows.Forms.TabPage();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.GuideMessageLabel = new System.Windows.Forms.Label();
@@ -102,8 +131,15 @@ namespace CursedWork
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxTeacher)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.TableForTeacher)).BeginInit();
             this.tabPage5.SuspendLayout();
+            this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.TableStudentsFromGroup)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.TableForGroup)).BeginInit();
+            this.tabPage6.SuspendLayout();
+            this.panelAddSubject.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.TableForSubject)).BeginInit();
+            this.tabPage7.SuspendLayout();
+            this.panelAddJournal.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.TableForJournal)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -556,6 +592,7 @@ namespace CursedWork
             // 
             // tabPage5
             // 
+            this.tabPage5.Controls.Add(this.panel3);
             this.tabPage5.Controls.Add(this.ChangeStudentGroupButton);
             this.tabPage5.Controls.Add(this.label16);
             this.tabPage5.Controls.Add(this.label15);
@@ -572,16 +609,37 @@ namespace CursedWork
             this.tabPage5.Name = "tabPage5";
             this.tabPage5.Size = new System.Drawing.Size(1004, 587);
             this.tabPage5.TabIndex = 2;
-            this.tabPage5.Text = "Группы";
+            this.tabPage5.Text = "Классный состав";
             this.tabPage5.UseVisualStyleBackColor = true;
+            // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.Red;
+            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.panel3.Controls.Add(this.ChangeGroupSelection);
+            this.panel3.Location = new System.Drawing.Point(675, 532);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(226, 52);
+            this.panel3.TabIndex = 13;
+            this.panel3.Visible = false;
+            // 
+            // ChangeGroupSelection
+            // 
+            this.ChangeGroupSelection.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.ChangeGroupSelection.FormattingEnabled = true;
+            this.ChangeGroupSelection.Location = new System.Drawing.Point(14, 6);
+            this.ChangeGroupSelection.Name = "ChangeGroupSelection";
+            this.ChangeGroupSelection.Size = new System.Drawing.Size(189, 28);
+            this.ChangeGroupSelection.TabIndex = 12;
             // 
             // ChangeStudentGroupButton
             // 
-            this.ChangeStudentGroupButton.Location = new System.Drawing.Point(687, 534);
+            this.ChangeStudentGroupButton.Enabled = false;
+            this.ChangeStudentGroupButton.Location = new System.Drawing.Point(291, 534);
             this.ChangeStudentGroupButton.Name = "ChangeStudentGroupButton";
             this.ChangeStudentGroupButton.Size = new System.Drawing.Size(304, 39);
             this.ChangeStudentGroupButton.TabIndex = 11;
-            this.ChangeStudentGroupButton.Text = "Перевести студента в другую группу";
+            this.ChangeStudentGroupButton.Text = "Перевести ученика в другой класс";
             this.ChangeStudentGroupButton.UseVisualStyleBackColor = true;
             this.ChangeStudentGroupButton.Click += new System.EventHandler(this.ChangeStudentGroupButton_Click);
             // 
@@ -601,7 +659,7 @@ namespace CursedWork
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(139, 20);
             this.label15.TabIndex = 9;
-            this.label15.Text = "Название группы";
+            this.label15.Text = "Название класса";
             // 
             // GroupLabel
             // 
@@ -613,9 +671,9 @@ namespace CursedWork
             // 
             // buttonFillGroup
             // 
-            this.buttonFillGroup.Location = new System.Drawing.Point(3, 307);
+            this.buttonFillGroup.Location = new System.Drawing.Point(8, 307);
             this.buttonFillGroup.Name = "buttonFillGroup";
-            this.buttonFillGroup.Size = new System.Drawing.Size(267, 48);
+            this.buttonFillGroup.Size = new System.Drawing.Size(262, 48);
             this.buttonFillGroup.TabIndex = 7;
             this.buttonFillGroup.Text = "Загрузить таблицу";
             this.buttonFillGroup.UseVisualStyleBackColor = true;
@@ -639,7 +697,7 @@ namespace CursedWork
             this.DeleteGroup.Name = "DeleteGroup";
             this.DeleteGroup.Size = new System.Drawing.Size(267, 33);
             this.DeleteGroup.TabIndex = 5;
-            this.DeleteGroup.Text = "Удалить группу";
+            this.DeleteGroup.Text = "Удалить класс";
             this.DeleteGroup.UseVisualStyleBackColor = true;
             this.DeleteGroup.Click += new System.EventHandler(this.DeleteGroup_Click);
             // 
@@ -650,7 +708,7 @@ namespace CursedWork
             this.CreateGroupButton.Name = "CreateGroupButton";
             this.CreateGroupButton.Size = new System.Drawing.Size(267, 35);
             this.CreateGroupButton.TabIndex = 4;
-            this.CreateGroupButton.Text = "Добавить группу";
+            this.CreateGroupButton.Text = "Добавить класс";
             this.CreateGroupButton.UseVisualStyleBackColor = true;
             this.CreateGroupButton.Click += new System.EventHandler(this.CreateGroupButton_Click);
             // 
@@ -661,16 +719,16 @@ namespace CursedWork
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(120, 20);
             this.label14.TabIndex = 3;
-            this.label14.Text = "Состав группы";
+            this.label14.Text = "Состав класса";
             // 
             // label13
             // 
             this.label13.AutoSize = true;
             this.label13.Location = new System.Drawing.Point(4, 13);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(63, 20);
+            this.label13.Size = new System.Drawing.Size(65, 20);
             this.label13.TabIndex = 2;
-            this.label13.Text = "Группы";
+            this.label13.Text = "Классы";
             // 
             // TableStudentsFromGroup
             // 
@@ -685,31 +743,315 @@ namespace CursedWork
             // TableForGroup
             // 
             this.TableForGroup.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.TableForGroup.Location = new System.Drawing.Point(3, 39);
+            this.TableForGroup.Location = new System.Drawing.Point(8, 39);
             this.TableForGroup.Name = "TableForGroup";
             this.TableForGroup.RowHeadersWidth = 62;
             this.TableForGroup.RowTemplate.Height = 28;
-            this.TableForGroup.Size = new System.Drawing.Size(267, 262);
+            this.TableForGroup.Size = new System.Drawing.Size(262, 262);
             this.TableForGroup.TabIndex = 0;
             this.TableForGroup.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.TableForGroup_CellClick);
             // 
             // tabPage6
             // 
+            this.tabPage6.Controls.Add(this.buttonDelCancelSubject);
+            this.tabPage6.Controls.Add(this.DeleteSubject);
+            this.tabPage6.Controls.Add(this.CreateSubjectButton);
+            this.tabPage6.Controls.Add(this.panelAddSubject);
+            this.tabPage6.Controls.Add(this.buttonFillSubject);
+            this.tabPage6.Controls.Add(this.TableForSubject);
             this.tabPage6.Location = new System.Drawing.Point(4, 29);
             this.tabPage6.Name = "tabPage6";
             this.tabPage6.Size = new System.Drawing.Size(1004, 587);
             this.tabPage6.TabIndex = 3;
-            this.tabPage6.Text = "Занятия";
+            this.tabPage6.Text = "Дисциплины";
             this.tabPage6.UseVisualStyleBackColor = true;
+            // 
+            // buttonDelCancelSubject
+            // 
+            this.buttonDelCancelSubject.Enabled = false;
+            this.buttonDelCancelSubject.Location = new System.Drawing.Point(15, 446);
+            this.buttonDelCancelSubject.Name = "buttonDelCancelSubject";
+            this.buttonDelCancelSubject.Size = new System.Drawing.Size(231, 41);
+            this.buttonDelCancelSubject.TabIndex = 5;
+            this.buttonDelCancelSubject.Text = "Отменить";
+            this.buttonDelCancelSubject.UseVisualStyleBackColor = true;
+            this.buttonDelCancelSubject.Click += new System.EventHandler(this.buttonDelCancelSubject_Click);
+            // 
+            // DeleteSubject
+            // 
+            this.DeleteSubject.Enabled = false;
+            this.DeleteSubject.Location = new System.Drawing.Point(15, 396);
+            this.DeleteSubject.Name = "DeleteSubject";
+            this.DeleteSubject.Size = new System.Drawing.Size(231, 44);
+            this.DeleteSubject.TabIndex = 4;
+            this.DeleteSubject.Text = "Удалить дисциплину";
+            this.DeleteSubject.UseVisualStyleBackColor = true;
+            this.DeleteSubject.Click += new System.EventHandler(this.DeleteSubject_Click);
+            // 
+            // CreateSubjectButton
+            // 
+            this.CreateSubjectButton.Enabled = false;
+            this.CreateSubjectButton.Location = new System.Drawing.Point(252, 525);
+            this.CreateSubjectButton.Name = "CreateSubjectButton";
+            this.CreateSubjectButton.Size = new System.Drawing.Size(457, 41);
+            this.CreateSubjectButton.TabIndex = 3;
+            this.CreateSubjectButton.Text = "Добавить занятие";
+            this.CreateSubjectButton.UseVisualStyleBackColor = true;
+            this.CreateSubjectButton.Click += new System.EventHandler(this.CreateSubjectButton_Click);
+            // 
+            // panelAddSubject
+            // 
+            this.panelAddSubject.BackColor = System.Drawing.Color.LightGray;
+            this.panelAddSubject.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelAddSubject.Controls.Add(this.label19);
+            this.panelAddSubject.Controls.Add(this.label18);
+            this.panelAddSubject.Controls.Add(this.label17);
+            this.panelAddSubject.Controls.Add(this.SubjectLabel);
+            this.panelAddSubject.Controls.Add(this.TeacherSelectionForSubject);
+            this.panelAddSubject.Controls.Add(this.GroupSelectionForSubject);
+            this.panelAddSubject.Enabled = false;
+            this.panelAddSubject.Location = new System.Drawing.Point(252, 342);
+            this.panelAddSubject.Name = "panelAddSubject";
+            this.panelAddSubject.Size = new System.Drawing.Size(457, 176);
+            this.panelAddSubject.TabIndex = 2;
+            // 
+            // label19
+            // 
+            this.label19.AutoSize = true;
+            this.label19.Location = new System.Drawing.Point(9, 53);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(78, 20);
+            this.label19.TabIndex = 5;
+            this.label19.Text = "Учитель:";
+            // 
+            // label18
+            // 
+            this.label18.AutoSize = true;
+            this.label18.Location = new System.Drawing.Point(9, 19);
+            this.label18.Name = "label18";
+            this.label18.Size = new System.Drawing.Size(58, 20);
+            this.label18.TabIndex = 4;
+            this.label18.Text = "Класс:";
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Location = new System.Drawing.Point(9, 84);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(87, 20);
+            this.label17.TabIndex = 3;
+            this.label17.Text = "Название:";
+            // 
+            // SubjectLabel
+            // 
+            this.SubjectLabel.Location = new System.Drawing.Point(99, 84);
+            this.SubjectLabel.Name = "SubjectLabel";
+            this.SubjectLabel.Size = new System.Drawing.Size(329, 26);
+            this.SubjectLabel.TabIndex = 2;
+            // 
+            // TeacherSelectionForSubject
+            // 
+            this.TeacherSelectionForSubject.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.TeacherSelectionForSubject.FormattingEnabled = true;
+            this.TeacherSelectionForSubject.Location = new System.Drawing.Point(99, 50);
+            this.TeacherSelectionForSubject.Name = "TeacherSelectionForSubject";
+            this.TeacherSelectionForSubject.Size = new System.Drawing.Size(329, 28);
+            this.TeacherSelectionForSubject.TabIndex = 1;
+            // 
+            // GroupSelectionForSubject
+            // 
+            this.GroupSelectionForSubject.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.GroupSelectionForSubject.FormattingEnabled = true;
+            this.GroupSelectionForSubject.Location = new System.Drawing.Point(99, 16);
+            this.GroupSelectionForSubject.Name = "GroupSelectionForSubject";
+            this.GroupSelectionForSubject.Size = new System.Drawing.Size(329, 28);
+            this.GroupSelectionForSubject.TabIndex = 0;
+            // 
+            // buttonFillSubject
+            // 
+            this.buttonFillSubject.Location = new System.Drawing.Point(15, 342);
+            this.buttonFillSubject.Name = "buttonFillSubject";
+            this.buttonFillSubject.Size = new System.Drawing.Size(231, 45);
+            this.buttonFillSubject.TabIndex = 1;
+            this.buttonFillSubject.Text = "Загрузить";
+            this.buttonFillSubject.UseVisualStyleBackColor = true;
+            this.buttonFillSubject.Click += new System.EventHandler(this.buttonFillSubject_Click);
+            // 
+            // TableForSubject
+            // 
+            this.TableForSubject.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.TableForSubject.Location = new System.Drawing.Point(15, 17);
+            this.TableForSubject.Name = "TableForSubject";
+            this.TableForSubject.RowHeadersWidth = 62;
+            this.TableForSubject.RowTemplate.Height = 28;
+            this.TableForSubject.Size = new System.Drawing.Size(971, 311);
+            this.TableForSubject.TabIndex = 0;
             // 
             // tabPage7
             // 
+            this.tabPage7.Controls.Add(this.buttonDelCancelJournal);
+            this.tabPage7.Controls.Add(this.DeleteJournal);
+            this.tabPage7.Controls.Add(this.JournalGroupComboBox);
+            this.tabPage7.Controls.Add(this.label21);
+            this.tabPage7.Controls.Add(this.CreateJournalButton);
+            this.tabPage7.Controls.Add(this.label20);
+            this.tabPage7.Controls.Add(this.panelAddJournal);
+            this.tabPage7.Controls.Add(this.TableForJournal);
             this.tabPage7.Location = new System.Drawing.Point(4, 29);
             this.tabPage7.Name = "tabPage7";
             this.tabPage7.Size = new System.Drawing.Size(1004, 587);
             this.tabPage7.TabIndex = 4;
             this.tabPage7.Text = "Журнал";
             this.tabPage7.UseVisualStyleBackColor = true;
+            // 
+            // buttonDelCancelJournal
+            // 
+            this.buttonDelCancelJournal.Enabled = false;
+            this.buttonDelCancelJournal.Location = new System.Drawing.Point(14, 430);
+            this.buttonDelCancelJournal.Name = "buttonDelCancelJournal";
+            this.buttonDelCancelJournal.Size = new System.Drawing.Size(201, 36);
+            this.buttonDelCancelJournal.TabIndex = 8;
+            this.buttonDelCancelJournal.Text = "Отмена";
+            this.buttonDelCancelJournal.UseVisualStyleBackColor = true;
+            this.buttonDelCancelJournal.Click += new System.EventHandler(this.buttonDelCancelJournal_Click);
+            // 
+            // DeleteJournal
+            // 
+            this.DeleteJournal.Enabled = false;
+            this.DeleteJournal.Location = new System.Drawing.Point(14, 381);
+            this.DeleteJournal.Name = "DeleteJournal";
+            this.DeleteJournal.Size = new System.Drawing.Size(201, 39);
+            this.DeleteJournal.TabIndex = 7;
+            this.DeleteJournal.Text = "Удалить";
+            this.DeleteJournal.UseVisualStyleBackColor = true;
+            this.DeleteJournal.Click += new System.EventHandler(this.DeleteJournal_Click);
+            // 
+            // JournalGroupComboBox
+            // 
+            this.JournalGroupComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.JournalGroupComboBox.FormattingEnabled = true;
+            this.JournalGroupComboBox.Location = new System.Drawing.Point(14, 14);
+            this.JournalGroupComboBox.Name = "JournalGroupComboBox";
+            this.JournalGroupComboBox.Size = new System.Drawing.Size(201, 28);
+            this.JournalGroupComboBox.TabIndex = 6;
+            // 
+            // label21
+            // 
+            this.label21.AutoSize = true;
+            this.label21.Location = new System.Drawing.Point(225, 358);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(192, 20);
+            this.label21.TabIndex = 5;
+            this.label21.Text = "Внести запись в журнал";
+            // 
+            // CreateJournalButton
+            // 
+            this.CreateJournalButton.Enabled = false;
+            this.CreateJournalButton.Location = new System.Drawing.Point(229, 534);
+            this.CreateJournalButton.Name = "CreateJournalButton";
+            this.CreateJournalButton.Size = new System.Drawing.Size(499, 37);
+            this.CreateJournalButton.TabIndex = 4;
+            this.CreateJournalButton.Text = "Добавить запись";
+            this.CreateJournalButton.UseVisualStyleBackColor = true;
+            this.CreateJournalButton.Click += new System.EventHandler(this.CreateJournalButton_Click);
+            // 
+            // label20
+            // 
+            this.label20.AutoSize = true;
+            this.label20.Location = new System.Drawing.Point(231, 17);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(497, 20);
+            this.label20.TabIndex = 3;
+            this.label20.Text = "<--  *Выберите класс для отображения нужной группы учеников*";
+            // 
+            // panelAddJournal
+            // 
+            this.panelAddJournal.BackColor = System.Drawing.Color.LightGray;
+            this.panelAddJournal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelAddJournal.Controls.Add(this.label24);
+            this.panelAddJournal.Controls.Add(this.DateOfJournal);
+            this.panelAddJournal.Controls.Add(this.AbsenceCheckBox);
+            this.panelAddJournal.Controls.Add(this.label23);
+            this.panelAddJournal.Controls.Add(this.StudentSelectionForJournal);
+            this.panelAddJournal.Controls.Add(this.label22);
+            this.panelAddJournal.Controls.Add(this.SubjectSelectionForJournal);
+            this.panelAddJournal.Enabled = false;
+            this.panelAddJournal.Location = new System.Drawing.Point(229, 381);
+            this.panelAddJournal.Name = "panelAddJournal";
+            this.panelAddJournal.Size = new System.Drawing.Size(499, 147);
+            this.panelAddJournal.TabIndex = 2;
+            // 
+            // label24
+            // 
+            this.label24.AutoSize = true;
+            this.label24.Location = new System.Drawing.Point(13, 84);
+            this.label24.Name = "label24";
+            this.label24.Size = new System.Drawing.Size(52, 20);
+            this.label24.TabIndex = 6;
+            this.label24.Text = "Дата:";
+            // 
+            // DateOfJournal
+            // 
+            this.DateOfJournal.Location = new System.Drawing.Point(125, 79);
+            this.DateOfJournal.Name = "DateOfJournal";
+            this.DateOfJournal.Size = new System.Drawing.Size(205, 26);
+            this.DateOfJournal.TabIndex = 5;
+            // 
+            // AbsenceCheckBox
+            // 
+            this.AbsenceCheckBox.AutoSize = true;
+            this.AbsenceCheckBox.Location = new System.Drawing.Point(17, 118);
+            this.AbsenceCheckBox.Name = "AbsenceCheckBox";
+            this.AbsenceCheckBox.Size = new System.Drawing.Size(212, 24);
+            this.AbsenceCheckBox.TabIndex = 4;
+            this.AbsenceCheckBox.Text = "Отсутствие на занятии";
+            this.AbsenceCheckBox.UseVisualStyleBackColor = true;
+            // 
+            // label23
+            // 
+            this.label23.AutoSize = true;
+            this.label23.Location = new System.Drawing.Point(13, 48);
+            this.label23.Name = "label23";
+            this.label23.Size = new System.Drawing.Size(67, 20);
+            this.label23.TabIndex = 3;
+            this.label23.Text = "Ученик:";
+            // 
+            // StudentSelectionForJournal
+            // 
+            this.StudentSelectionForJournal.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.StudentSelectionForJournal.FormattingEnabled = true;
+            this.StudentSelectionForJournal.Location = new System.Drawing.Point(125, 45);
+            this.StudentSelectionForJournal.Name = "StudentSelectionForJournal";
+            this.StudentSelectionForJournal.Size = new System.Drawing.Size(356, 28);
+            this.StudentSelectionForJournal.TabIndex = 2;
+            // 
+            // label22
+            // 
+            this.label22.AutoSize = true;
+            this.label22.Location = new System.Drawing.Point(13, 13);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(106, 20);
+            this.label22.TabIndex = 1;
+            this.label22.Text = "Дисциплина:";
+            // 
+            // SubjectSelectionForJournal
+            // 
+            this.SubjectSelectionForJournal.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.SubjectSelectionForJournal.FormattingEnabled = true;
+            this.SubjectSelectionForJournal.Location = new System.Drawing.Point(125, 10);
+            this.SubjectSelectionForJournal.Name = "SubjectSelectionForJournal";
+            this.SubjectSelectionForJournal.Size = new System.Drawing.Size(356, 28);
+            this.SubjectSelectionForJournal.TabIndex = 0;
+            // 
+            // TableForJournal
+            // 
+            this.TableForJournal.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.TableForJournal.Location = new System.Drawing.Point(14, 48);
+            this.TableForJournal.Name = "TableForJournal";
+            this.TableForJournal.RowHeadersWidth = 62;
+            this.TableForJournal.RowTemplate.Height = 28;
+            this.TableForJournal.Size = new System.Drawing.Size(970, 304);
+            this.TableForJournal.TabIndex = 0;
             // 
             // tabPage8
             // 
@@ -758,8 +1100,18 @@ namespace CursedWork
             ((System.ComponentModel.ISupportInitialize)(this.TableForTeacher)).EndInit();
             this.tabPage5.ResumeLayout(false);
             this.tabPage5.PerformLayout();
+            this.panel3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.TableStudentsFromGroup)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.TableForGroup)).EndInit();
+            this.tabPage6.ResumeLayout(false);
+            this.panelAddSubject.ResumeLayout(false);
+            this.panelAddSubject.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.TableForSubject)).EndInit();
+            this.tabPage7.ResumeLayout(false);
+            this.tabPage7.PerformLayout();
+            this.panelAddJournal.ResumeLayout(false);
+            this.panelAddJournal.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.TableForJournal)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -828,6 +1180,35 @@ namespace CursedWork
         private System.Windows.Forms.TextBox GroupLabel;
         private System.Windows.Forms.Button ChangeStudentGroupButton;
         private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.Button buttonFillSubject;
+        private System.Windows.Forms.DataGridView TableForSubject;
+        private System.Windows.Forms.Panel panelAddSubject;
+        private System.Windows.Forms.Button CreateSubjectButton;
+        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.Label label18;
+        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.TextBox SubjectLabel;
+        private System.Windows.Forms.ComboBox TeacherSelectionForSubject;
+        private System.Windows.Forms.ComboBox GroupSelectionForSubject;
+        private System.Windows.Forms.Button buttonDelCancelSubject;
+        private System.Windows.Forms.Button DeleteSubject;
+        private System.Windows.Forms.Label label21;
+        private System.Windows.Forms.Button CreateJournalButton;
+        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.Panel panelAddJournal;
+        private System.Windows.Forms.DataGridView TableForJournal;
+        private System.Windows.Forms.ComboBox JournalGroupComboBox;
+        private System.Windows.Forms.ComboBox ChangeGroupSelection;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Label label24;
+        private System.Windows.Forms.DateTimePicker DateOfJournal;
+        private System.Windows.Forms.CheckBox AbsenceCheckBox;
+        private System.Windows.Forms.Label label23;
+        private System.Windows.Forms.ComboBox StudentSelectionForJournal;
+        private System.Windows.Forms.Label label22;
+        private System.Windows.Forms.ComboBox SubjectSelectionForJournal;
+        private System.Windows.Forms.Button buttonDelCancelJournal;
+        private System.Windows.Forms.Button DeleteJournal;
     }
 }
 
