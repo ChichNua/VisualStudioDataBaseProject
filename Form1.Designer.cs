@@ -118,8 +118,34 @@ namespace CursedWork
             this.SubjectSelectionForJournal = new System.Windows.Forms.ComboBox();
             this.TableForJournal = new System.Windows.Forms.DataGridView();
             this.tabPage8 = new System.Windows.Forms.TabPage();
+            this.label33 = new System.Windows.Forms.Label();
+            this.buttonDelCancelMark = new System.Windows.Forms.Button();
+            this.DeleteMark = new System.Windows.Forms.Button();
+            this.CreateMarkButton = new System.Windows.Forms.Button();
+            this.panelAddMark = new System.Windows.Forms.Panel();
+            this.label32 = new System.Windows.Forms.Label();
+            this.MarkSelection = new System.Windows.Forms.ComboBox();
+            this.label31 = new System.Windows.Forms.Label();
+            this.StudentSelectionForMark = new System.Windows.Forms.ComboBox();
+            this.buttonDelCancelExam = new System.Windows.Forms.Button();
+            this.panelAddExam = new System.Windows.Forms.Panel();
+            this.ExamLabel = new System.Windows.Forms.TextBox();
+            this.SubjectSelectionForExams = new System.Windows.Forms.ComboBox();
+            this.label28 = new System.Windows.Forms.Label();
+            this.label30 = new System.Windows.Forms.Label();
+            this.label29 = new System.Windows.Forms.Label();
+            this.DateOfExam = new System.Windows.Forms.DateTimePicker();
+            this.DeleteExam = new System.Windows.Forms.Button();
+            this.CreateExamButton = new System.Windows.Forms.Button();
+            this.label27 = new System.Windows.Forms.Label();
+            this.label26 = new System.Windows.Forms.Label();
+            this.label25 = new System.Windows.Forms.Label();
+            this.TableForMarks = new System.Windows.Forms.DataGridView();
+            this.ExamsGroupComboBox = new System.Windows.Forms.ComboBox();
+            this.TableForExams = new System.Windows.Forms.DataGridView();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.GuideMessageLabel = new System.Windows.Forms.Label();
+            this.label34 = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.panelAddStudent.SuspendLayout();
@@ -140,6 +166,11 @@ namespace CursedWork
             this.tabPage7.SuspendLayout();
             this.panelAddJournal.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.TableForJournal)).BeginInit();
+            this.tabPage8.SuspendLayout();
+            this.panelAddMark.SuspendLayout();
+            this.panelAddExam.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.TableForMarks)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.TableForExams)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -592,6 +623,7 @@ namespace CursedWork
             // 
             // tabPage5
             // 
+            this.tabPage5.Controls.Add(this.label34);
             this.tabPage5.Controls.Add(this.panel3);
             this.tabPage5.Controls.Add(this.ChangeStudentGroupButton);
             this.tabPage5.Controls.Add(this.label16);
@@ -635,7 +667,7 @@ namespace CursedWork
             // ChangeStudentGroupButton
             // 
             this.ChangeStudentGroupButton.Enabled = false;
-            this.ChangeStudentGroupButton.Location = new System.Drawing.Point(291, 534);
+            this.ChangeStudentGroupButton.Location = new System.Drawing.Point(296, 534);
             this.ChangeStudentGroupButton.Name = "ChangeStudentGroupButton";
             this.ChangeStudentGroupButton.Size = new System.Drawing.Size(304, 39);
             this.ChangeStudentGroupButton.TabIndex = 11;
@@ -715,7 +747,7 @@ namespace CursedWork
             // label14
             // 
             this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(287, 16);
+            this.label14.Location = new System.Drawing.Point(292, 16);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(120, 20);
             this.label14.TabIndex = 3;
@@ -733,7 +765,7 @@ namespace CursedWork
             // TableStudentsFromGroup
             // 
             this.TableStudentsFromGroup.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.TableStudentsFromGroup.Location = new System.Drawing.Point(291, 39);
+            this.TableStudentsFromGroup.Location = new System.Drawing.Point(296, 39);
             this.TableStudentsFromGroup.Name = "TableStudentsFromGroup";
             this.TableStudentsFromGroup.RowHeadersWidth = 62;
             this.TableStudentsFromGroup.RowTemplate.Height = 28;
@@ -769,7 +801,7 @@ namespace CursedWork
             // buttonDelCancelSubject
             // 
             this.buttonDelCancelSubject.Enabled = false;
-            this.buttonDelCancelSubject.Location = new System.Drawing.Point(15, 446);
+            this.buttonDelCancelSubject.Location = new System.Drawing.Point(15, 481);
             this.buttonDelCancelSubject.Name = "buttonDelCancelSubject";
             this.buttonDelCancelSubject.Size = new System.Drawing.Size(231, 41);
             this.buttonDelCancelSubject.TabIndex = 5;
@@ -780,7 +812,7 @@ namespace CursedWork
             // DeleteSubject
             // 
             this.DeleteSubject.Enabled = false;
-            this.DeleteSubject.Location = new System.Drawing.Point(15, 396);
+            this.DeleteSubject.Location = new System.Drawing.Point(15, 431);
             this.DeleteSubject.Name = "DeleteSubject";
             this.DeleteSubject.Size = new System.Drawing.Size(231, 44);
             this.DeleteSubject.TabIndex = 4;
@@ -791,7 +823,7 @@ namespace CursedWork
             // CreateSubjectButton
             // 
             this.CreateSubjectButton.Enabled = false;
-            this.CreateSubjectButton.Location = new System.Drawing.Point(252, 525);
+            this.CreateSubjectButton.Location = new System.Drawing.Point(252, 534);
             this.CreateSubjectButton.Name = "CreateSubjectButton";
             this.CreateSubjectButton.Size = new System.Drawing.Size(457, 41);
             this.CreateSubjectButton.TabIndex = 3;
@@ -810,9 +842,9 @@ namespace CursedWork
             this.panelAddSubject.Controls.Add(this.TeacherSelectionForSubject);
             this.panelAddSubject.Controls.Add(this.GroupSelectionForSubject);
             this.panelAddSubject.Enabled = false;
-            this.panelAddSubject.Location = new System.Drawing.Point(252, 342);
+            this.panelAddSubject.Location = new System.Drawing.Point(252, 380);
             this.panelAddSubject.Name = "panelAddSubject";
-            this.panelAddSubject.Size = new System.Drawing.Size(457, 176);
+            this.panelAddSubject.Size = new System.Drawing.Size(457, 142);
             this.panelAddSubject.TabIndex = 2;
             // 
             // label19
@@ -869,7 +901,7 @@ namespace CursedWork
             // 
             // buttonFillSubject
             // 
-            this.buttonFillSubject.Location = new System.Drawing.Point(15, 342);
+            this.buttonFillSubject.Location = new System.Drawing.Point(15, 380);
             this.buttonFillSubject.Name = "buttonFillSubject";
             this.buttonFillSubject.Size = new System.Drawing.Size(231, 45);
             this.buttonFillSubject.TabIndex = 1;
@@ -884,7 +916,7 @@ namespace CursedWork
             this.TableForSubject.Name = "TableForSubject";
             this.TableForSubject.RowHeadersWidth = 62;
             this.TableForSubject.RowTemplate.Height = 28;
-            this.TableForSubject.Size = new System.Drawing.Size(971, 311);
+            this.TableForSubject.Size = new System.Drawing.Size(971, 350);
             this.TableForSubject.TabIndex = 0;
             // 
             // tabPage7
@@ -958,7 +990,7 @@ namespace CursedWork
             // label20
             // 
             this.label20.AutoSize = true;
-            this.label20.Location = new System.Drawing.Point(231, 17);
+            this.label20.Location = new System.Drawing.Point(221, 17);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(497, 20);
             this.label20.TabIndex = 3;
@@ -1055,12 +1087,281 @@ namespace CursedWork
             // 
             // tabPage8
             // 
+            this.tabPage8.Controls.Add(this.label33);
+            this.tabPage8.Controls.Add(this.buttonDelCancelMark);
+            this.tabPage8.Controls.Add(this.DeleteMark);
+            this.tabPage8.Controls.Add(this.CreateMarkButton);
+            this.tabPage8.Controls.Add(this.panelAddMark);
+            this.tabPage8.Controls.Add(this.buttonDelCancelExam);
+            this.tabPage8.Controls.Add(this.panelAddExam);
+            this.tabPage8.Controls.Add(this.DeleteExam);
+            this.tabPage8.Controls.Add(this.CreateExamButton);
+            this.tabPage8.Controls.Add(this.label27);
+            this.tabPage8.Controls.Add(this.label26);
+            this.tabPage8.Controls.Add(this.label25);
+            this.tabPage8.Controls.Add(this.TableForMarks);
+            this.tabPage8.Controls.Add(this.ExamsGroupComboBox);
+            this.tabPage8.Controls.Add(this.TableForExams);
             this.tabPage8.Location = new System.Drawing.Point(4, 29);
             this.tabPage8.Name = "tabPage8";
             this.tabPage8.Size = new System.Drawing.Size(1004, 587);
             this.tabPage8.TabIndex = 5;
             this.tabPage8.Text = "Экзамены";
             this.tabPage8.UseVisualStyleBackColor = true;
+            // 
+            // label33
+            // 
+            this.label33.AutoSize = true;
+            this.label33.Location = new System.Drawing.Point(495, 50);
+            this.label33.Name = "label33";
+            this.label33.Size = new System.Drawing.Size(14, 520);
+            this.label33.TabIndex = 20;
+            this.label33.Text = "|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|";
+            // 
+            // buttonDelCancelMark
+            // 
+            this.buttonDelCancelMark.Enabled = false;
+            this.buttonDelCancelMark.Location = new System.Drawing.Point(835, 539);
+            this.buttonDelCancelMark.Name = "buttonDelCancelMark";
+            this.buttonDelCancelMark.Size = new System.Drawing.Size(153, 32);
+            this.buttonDelCancelMark.TabIndex = 19;
+            this.buttonDelCancelMark.Text = "Отмена";
+            this.buttonDelCancelMark.UseVisualStyleBackColor = true;
+            this.buttonDelCancelMark.Click += new System.EventHandler(this.buttonDelCancelMark_Click);
+            // 
+            // DeleteMark
+            // 
+            this.DeleteMark.Enabled = false;
+            this.DeleteMark.Location = new System.Drawing.Point(673, 539);
+            this.DeleteMark.Name = "DeleteMark";
+            this.DeleteMark.Size = new System.Drawing.Size(156, 31);
+            this.DeleteMark.TabIndex = 18;
+            this.DeleteMark.Text = "Удалить";
+            this.DeleteMark.UseVisualStyleBackColor = true;
+            this.DeleteMark.Click += new System.EventHandler(this.DeleteMark_Click);
+            // 
+            // CreateMarkButton
+            // 
+            this.CreateMarkButton.Enabled = false;
+            this.CreateMarkButton.Location = new System.Drawing.Point(515, 539);
+            this.CreateMarkButton.Name = "CreateMarkButton";
+            this.CreateMarkButton.Size = new System.Drawing.Size(150, 31);
+            this.CreateMarkButton.TabIndex = 17;
+            this.CreateMarkButton.Text = "Загрузить";
+            this.CreateMarkButton.UseVisualStyleBackColor = true;
+            this.CreateMarkButton.Click += new System.EventHandler(this.CreateMarkButton_Click);
+            // 
+            // panelAddMark
+            // 
+            this.panelAddMark.BackColor = System.Drawing.Color.LightGray;
+            this.panelAddMark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelAddMark.Controls.Add(this.label32);
+            this.panelAddMark.Controls.Add(this.MarkSelection);
+            this.panelAddMark.Controls.Add(this.label31);
+            this.panelAddMark.Controls.Add(this.StudentSelectionForMark);
+            this.panelAddMark.Enabled = false;
+            this.panelAddMark.Location = new System.Drawing.Point(515, 411);
+            this.panelAddMark.Name = "panelAddMark";
+            this.panelAddMark.Size = new System.Drawing.Size(473, 119);
+            this.panelAddMark.TabIndex = 16;
+            // 
+            // label32
+            // 
+            this.label32.AutoSize = true;
+            this.label32.Location = new System.Drawing.Point(11, 46);
+            this.label32.Name = "label32";
+            this.label32.Size = new System.Drawing.Size(69, 20);
+            this.label32.TabIndex = 3;
+            this.label32.Text = "Оценка:";
+            // 
+            // MarkSelection
+            // 
+            this.MarkSelection.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.MarkSelection.FormattingEnabled = true;
+            this.MarkSelection.Items.AddRange(new object[] {
+            "5",
+            "4",
+            "3",
+            "2"});
+            this.MarkSelection.Location = new System.Drawing.Point(86, 44);
+            this.MarkSelection.Name = "MarkSelection";
+            this.MarkSelection.Size = new System.Drawing.Size(82, 28);
+            this.MarkSelection.TabIndex = 2;
+            // 
+            // label31
+            // 
+            this.label31.AutoSize = true;
+            this.label31.Location = new System.Drawing.Point(13, 11);
+            this.label31.Name = "label31";
+            this.label31.Size = new System.Drawing.Size(67, 20);
+            this.label31.TabIndex = 1;
+            this.label31.Text = "Ученик:";
+            // 
+            // StudentSelectionForMark
+            // 
+            this.StudentSelectionForMark.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.StudentSelectionForMark.FormattingEnabled = true;
+            this.StudentSelectionForMark.Location = new System.Drawing.Point(86, 8);
+            this.StudentSelectionForMark.Name = "StudentSelectionForMark";
+            this.StudentSelectionForMark.Size = new System.Drawing.Size(290, 28);
+            this.StudentSelectionForMark.TabIndex = 0;
+            // 
+            // buttonDelCancelExam
+            // 
+            this.buttonDelCancelExam.Enabled = false;
+            this.buttonDelCancelExam.Location = new System.Drawing.Point(324, 538);
+            this.buttonDelCancelExam.Name = "buttonDelCancelExam";
+            this.buttonDelCancelExam.Size = new System.Drawing.Size(165, 32);
+            this.buttonDelCancelExam.TabIndex = 15;
+            this.buttonDelCancelExam.Text = "Отмена";
+            this.buttonDelCancelExam.UseVisualStyleBackColor = true;
+            this.buttonDelCancelExam.Click += new System.EventHandler(this.buttonDelCancelExam_Click);
+            // 
+            // panelAddExam
+            // 
+            this.panelAddExam.BackColor = System.Drawing.Color.LightGray;
+            this.panelAddExam.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelAddExam.Controls.Add(this.ExamLabel);
+            this.panelAddExam.Controls.Add(this.SubjectSelectionForExams);
+            this.panelAddExam.Controls.Add(this.label28);
+            this.panelAddExam.Controls.Add(this.label30);
+            this.panelAddExam.Controls.Add(this.label29);
+            this.panelAddExam.Controls.Add(this.DateOfExam);
+            this.panelAddExam.Enabled = false;
+            this.panelAddExam.Location = new System.Drawing.Point(19, 411);
+            this.panelAddExam.Name = "panelAddExam";
+            this.panelAddExam.Size = new System.Drawing.Size(470, 119);
+            this.panelAddExam.TabIndex = 14;
+            // 
+            // ExamLabel
+            // 
+            this.ExamLabel.Location = new System.Drawing.Point(122, 46);
+            this.ExamLabel.Name = "ExamLabel";
+            this.ExamLabel.Size = new System.Drawing.Size(217, 26);
+            this.ExamLabel.TabIndex = 8;
+            // 
+            // SubjectSelectionForExams
+            // 
+            this.SubjectSelectionForExams.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.SubjectSelectionForExams.FormattingEnabled = true;
+            this.SubjectSelectionForExams.Location = new System.Drawing.Point(122, 12);
+            this.SubjectSelectionForExams.Name = "SubjectSelectionForExams";
+            this.SubjectSelectionForExams.Size = new System.Drawing.Size(217, 28);
+            this.SubjectSelectionForExams.TabIndex = 6;
+            // 
+            // label28
+            // 
+            this.label28.AutoSize = true;
+            this.label28.Location = new System.Drawing.Point(10, 12);
+            this.label28.Name = "label28";
+            this.label28.Size = new System.Drawing.Size(106, 20);
+            this.label28.TabIndex = 7;
+            this.label28.Text = "Дисциплина:";
+            // 
+            // label30
+            // 
+            this.label30.AutoSize = true;
+            this.label30.Location = new System.Drawing.Point(10, 83);
+            this.label30.Name = "label30";
+            this.label30.Size = new System.Drawing.Size(52, 20);
+            this.label30.TabIndex = 11;
+            this.label30.Text = "Дата:";
+            // 
+            // label29
+            // 
+            this.label29.AutoSize = true;
+            this.label29.Location = new System.Drawing.Point(10, 49);
+            this.label29.Name = "label29";
+            this.label29.Size = new System.Drawing.Size(51, 20);
+            this.label29.TabIndex = 9;
+            this.label29.Text = "Тема:";
+            // 
+            // DateOfExam
+            // 
+            this.DateOfExam.Location = new System.Drawing.Point(122, 78);
+            this.DateOfExam.Name = "DateOfExam";
+            this.DateOfExam.Size = new System.Drawing.Size(217, 26);
+            this.DateOfExam.TabIndex = 10;
+            // 
+            // DeleteExam
+            // 
+            this.DeleteExam.Enabled = false;
+            this.DeleteExam.Location = new System.Drawing.Point(169, 538);
+            this.DeleteExam.Name = "DeleteExam";
+            this.DeleteExam.Size = new System.Drawing.Size(149, 32);
+            this.DeleteExam.TabIndex = 13;
+            this.DeleteExam.Text = "Удалить";
+            this.DeleteExam.UseVisualStyleBackColor = true;
+            this.DeleteExam.Click += new System.EventHandler(this.DeleteExam_Click);
+            // 
+            // CreateExamButton
+            // 
+            this.CreateExamButton.Enabled = false;
+            this.CreateExamButton.Location = new System.Drawing.Point(19, 538);
+            this.CreateExamButton.Name = "CreateExamButton";
+            this.CreateExamButton.Size = new System.Drawing.Size(144, 32);
+            this.CreateExamButton.TabIndex = 12;
+            this.CreateExamButton.Text = "Загрузить";
+            this.CreateExamButton.UseVisualStyleBackColor = true;
+            this.CreateExamButton.Click += new System.EventHandler(this.CreateExamButton_Click);
+            // 
+            // label27
+            // 
+            this.label27.AutoSize = true;
+            this.label27.Location = new System.Drawing.Point(223, 18);
+            this.label27.Name = "label27";
+            this.label27.Size = new System.Drawing.Size(497, 20);
+            this.label27.TabIndex = 5;
+            this.label27.Text = "<--  *Выберите класс для отображения нужной группы учеников*";
+            // 
+            // label26
+            // 
+            this.label26.AutoSize = true;
+            this.label26.Location = new System.Drawing.Point(511, 50);
+            this.label26.Name = "label26";
+            this.label26.Size = new System.Drawing.Size(65, 20);
+            this.label26.TabIndex = 4;
+            this.label26.Text = "Оценки";
+            // 
+            // label25
+            // 
+            this.label25.AutoSize = true;
+            this.label25.Location = new System.Drawing.Point(15, 50);
+            this.label25.Name = "label25";
+            this.label25.Size = new System.Drawing.Size(86, 20);
+            this.label25.TabIndex = 3;
+            this.label25.Text = "Экзамены";
+            // 
+            // TableForMarks
+            // 
+            this.TableForMarks.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.TableForMarks.Location = new System.Drawing.Point(515, 73);
+            this.TableForMarks.Name = "TableForMarks";
+            this.TableForMarks.RowHeadersWidth = 62;
+            this.TableForMarks.RowTemplate.Height = 28;
+            this.TableForMarks.Size = new System.Drawing.Size(473, 332);
+            this.TableForMarks.TabIndex = 2;
+            this.TableForMarks.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.TableForMarks_CellClick);
+            // 
+            // ExamsGroupComboBox
+            // 
+            this.ExamsGroupComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.ExamsGroupComboBox.FormattingEnabled = true;
+            this.ExamsGroupComboBox.Location = new System.Drawing.Point(15, 15);
+            this.ExamsGroupComboBox.Name = "ExamsGroupComboBox";
+            this.ExamsGroupComboBox.Size = new System.Drawing.Size(202, 28);
+            this.ExamsGroupComboBox.TabIndex = 1;
+            // 
+            // TableForExams
+            // 
+            this.TableForExams.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.TableForExams.Location = new System.Drawing.Point(15, 73);
+            this.TableForExams.Name = "TableForExams";
+            this.TableForExams.RowHeadersWidth = 62;
+            this.TableForExams.RowTemplate.Height = 28;
+            this.TableForExams.Size = new System.Drawing.Size(474, 332);
+            this.TableForExams.TabIndex = 0;
+            this.TableForExams.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.TableForExams_CellClick);
             // 
             // openFileDialog1
             // 
@@ -1076,6 +1377,16 @@ namespace CursedWork
             this.GuideMessageLabel.Text = "_empty";
             this.GuideMessageLabel.Visible = false;
             // 
+            // label34
+            // 
+            this.label34.AutoSize = true;
+            this.label34.Location = new System.Drawing.Point(276, 16);
+            this.label34.Name = "label34";
+            this.label34.Size = new System.Drawing.Size(14, 560);
+            this.label34.TabIndex = 21;
+            this.label34.Text = "|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n" +
+    "|";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -1083,8 +1394,9 @@ namespace CursedWork
             this.ClientSize = new System.Drawing.Size(1038, 665);
             this.Controls.Add(this.GuideMessageLabel);
             this.Controls.Add(this.tabControl1);
+            this.MaximizeBox = false;
             this.Name = "Form1";
-            this.Text = "Form1";
+            this.Text = "АИС Музыкальной школы";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
@@ -1112,6 +1424,14 @@ namespace CursedWork
             this.panelAddJournal.ResumeLayout(false);
             this.panelAddJournal.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.TableForJournal)).EndInit();
+            this.tabPage8.ResumeLayout(false);
+            this.tabPage8.PerformLayout();
+            this.panelAddMark.ResumeLayout(false);
+            this.panelAddMark.PerformLayout();
+            this.panelAddExam.ResumeLayout(false);
+            this.panelAddExam.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.TableForMarks)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.TableForExams)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1209,6 +1529,32 @@ namespace CursedWork
         private System.Windows.Forms.ComboBox SubjectSelectionForJournal;
         private System.Windows.Forms.Button buttonDelCancelJournal;
         private System.Windows.Forms.Button DeleteJournal;
+        private System.Windows.Forms.ComboBox ExamsGroupComboBox;
+        private System.Windows.Forms.DataGridView TableForExams;
+        private System.Windows.Forms.DataGridView TableForMarks;
+        private System.Windows.Forms.Label label27;
+        private System.Windows.Forms.Label label26;
+        private System.Windows.Forms.Label label25;
+        private System.Windows.Forms.Button DeleteExam;
+        private System.Windows.Forms.Button CreateExamButton;
+        private System.Windows.Forms.Label label30;
+        private System.Windows.Forms.DateTimePicker DateOfExam;
+        private System.Windows.Forms.Label label29;
+        private System.Windows.Forms.TextBox ExamLabel;
+        private System.Windows.Forms.Label label28;
+        private System.Windows.Forms.ComboBox SubjectSelectionForExams;
+        private System.Windows.Forms.Button buttonDelCancelExam;
+        private System.Windows.Forms.Panel panelAddExam;
+        private System.Windows.Forms.Label label33;
+        private System.Windows.Forms.Button buttonDelCancelMark;
+        private System.Windows.Forms.Button DeleteMark;
+        private System.Windows.Forms.Button CreateMarkButton;
+        private System.Windows.Forms.Panel panelAddMark;
+        private System.Windows.Forms.Label label32;
+        private System.Windows.Forms.ComboBox MarkSelection;
+        private System.Windows.Forms.Label label31;
+        private System.Windows.Forms.ComboBox StudentSelectionForMark;
+        private System.Windows.Forms.Label label34;
     }
 }
 

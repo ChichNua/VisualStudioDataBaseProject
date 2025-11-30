@@ -134,11 +134,72 @@ namespace CursedWork
 
         public void DeleteGroupData(int id)
         {
+            CheckConnection();
+            SQLConnect.Connections.Open();
+            try
+            {
+                // Удаляем оценки (MARKS)
+                using (var cmd = new FbCommand(@"
+                    DELETE FROM MARKS 
+                    WHERE EXAM_ID IN (
+                        SELECT e.ID 
+                        FROM EXAMS e
+                        JOIN SUBJECTS s ON e.SUBJECT_ID = s.ID
+                        WHERE s.GROUP_ID = @groupId
+                    )", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@groupId", id);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Удаляем экзамены (EXAMS)
+                using (var cmd = new FbCommand(@"
+                    DELETE FROM EXAMS 
+                    WHERE SUBJECT_ID IN (
+                        SELECT ID FROM SUBJECTS WHERE GROUP_ID = @groupId
+                    )", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@groupId", id);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Удаляем записи журнала (JOURNAL)
+                using (var cmd = new FbCommand(@"
+                    DELETE FROM JOURNAL 
+                    WHERE SUBJECT_ID IN (
+                        SELECT ID FROM SUBJECTS WHERE GROUP_ID = @groupId
+                    )", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@groupId", id);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Удаляем все предметы, привязанные к группе
+                using (var cmd = new FbCommand("DELETE FROM SUBJECTS WHERE GROUP_ID = @groupId", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@groupId", id);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Удаляем группу
+                using (var cmd = new FbCommand("DELETE FROM GROUPS WHERE ID = @groupId", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@groupId", id);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            finally
+            {
+                SQLConnect.Connections.Close();
+            }
+
+            /*
             SQLConnect.Connections.Open();
             FbCommand DeleteGroup = new FbCommand($"delete from groups where groups.id = {id}", SQLConnect.Connections);
             DeleteGroup.CommandType = CommandType.Text;
             DeleteGroup.ExecuteNonQuery();
             SQLConnect.Connections.Close();
+            */
         }
 
 

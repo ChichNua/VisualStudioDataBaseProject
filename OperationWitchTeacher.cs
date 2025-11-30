@@ -104,12 +104,61 @@ namespace CursedWork
 
         public void DeleteTeacherData(int id_t)
         {
-            // ДОПОЛНИТЬ, когда буду работать над таблицами журнала, оценок и экзаменов
+            CheckConnection();
+            SQLConnect.Connections.Open();
+            try
+            {
+                // Удаляем записи из JOURNAL
+                using (var cmd = new FbCommand("DELETE FROM JOURNAL WHERE TEACHER_ID = @teacherId", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@teacherId", id_t);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Удаляем оценки (MARKS)
+                using (var cmd = new FbCommand(@"
+                    DELETE FROM MARKS 
+                    WHERE EXAM_ID IN (
+                        SELECT ID FROM EXAMS WHERE TEACHER_ID = @teacherId
+                )", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@teacherId", id_t);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Удаляем экзамены (EXAMS)
+                using (var cmd = new FbCommand("DELETE FROM EXAMS WHERE TEACHER_ID = @teacherId", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@teacherId", id_t);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Удаляем предметы (SUBJECTS)
+                using (var cmd = new FbCommand("DELETE FROM SUBJECTS WHERE TEACHER_ID = @teacherId", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@teacherId", id_t);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Удаляем самого учителя
+                using (var cmd = new FbCommand("DELETE FROM TEACHERS WHERE ID = @teacherId", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@teacherId", id_t);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            finally
+            {
+                SQLConnect.Connections.Close();
+            }
+
+            /*
             SQLConnect.Connections.Open();
             FbCommand DeleteTeacher = new FbCommand($"delete from teachers where teachers.id = {id_t}", SQLConnect.Connections);
             DeleteTeacher.CommandType = CommandType.Text;
             DeleteTeacher.ExecuteNonQuery();
             SQLConnect.Connections.Close();
+            */
         }
 
         public void GetTableTeacher(ComboBox TeachersSelection)

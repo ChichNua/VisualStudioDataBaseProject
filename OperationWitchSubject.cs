@@ -93,11 +93,54 @@ namespace CursedWork
 
         public void DeleteSubjectData(int id)
         {
+            CheckConnection();
+            SQLConnect.Connections.Open();
+            try
+            {
+                // Удаляем оценки (MARKS)
+                using (var cmd = new FbCommand(@"
+                    DELETE FROM MARKS 
+                    WHERE EXAM_ID IN (
+                        SELECT ID FROM EXAMS WHERE SUBJECT_ID = @subjectId
+                )", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@subjectId", id);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Удаляем экзамены (EXAMS)
+                using (var cmd = new FbCommand("DELETE FROM EXAMS WHERE SUBJECT_ID = @subjectId", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@subjectId", id);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Удаляем записи из журнала (JOURNAL)
+                using (var cmd = new FbCommand("DELETE FROM JOURNAL WHERE SUBJECT_ID = @subjectId", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@subjectId", id);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Удаляем дисциплину
+                using (var cmd = new FbCommand("DELETE FROM SUBJECTS WHERE ID = @subjectId", SQLConnect.Connections))
+                {
+                    cmd.Parameters.AddWithValue("@subjectId", id);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            finally
+            {
+                SQLConnect.Connections.Close();
+            }
+
+            /*
             SQLConnect.Connections.Open();
             FbCommand DeleteStudent = new FbCommand($"delete from subjects where subjects.id = {id}", SQLConnect.Connections);
             DeleteStudent.CommandType = CommandType.Text;
             DeleteStudent.ExecuteNonQuery();
             SQLConnect.Connections.Close();
+            */
         }
 
         public void GetSubjectForJournal(ComboBox SubjectSelectionForJournal, int groupId)

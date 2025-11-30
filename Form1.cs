@@ -20,19 +20,16 @@ namespace CursedWork
         private OperationWitchGroup   instructionsGroup   = new OperationWitchGroup();
         private OperationWitchSubject instructionsSubject = new OperationWitchSubject();
         private OperationWitchJournal instructionsJournal = new OperationWitchJournal();
-        /*private OperationWitchExams instructionsExams = new OperationWitchExams();
-        private OperationWitchSheldue instructionsSheldue = new OperationWitchSheldue();
-        */
+        private OperationWitchExams   instructionsExams   = new OperationWitchExams();
+        private OperationWitchMarks   instructionsMarks   = new OperationWitchMarks();
+        
 
         //Функциональные глобальные переменные
-        public string table_update_groupID = "";
-        public int table_update_journalID = 0;
+        public string table_update_groupID   = "";
+        public int    table_update_journalID = 0;
+        public int    table_update_examsID   = 0;
+        public int    table_update_marksID   = 0;
 
-        //public int id_teach = 0;
-        //public int id_stud = 0;
-        //public string date_lesson = "";
-        //public string theme = "";
-        //public string Miss = " ";
 
         public Form1()
         {
@@ -42,26 +39,32 @@ namespace CursedWork
         private void Form1_Load(object sender, EventArgs e)
         {
             //Задание максимальных занчений textbox-полей для заполнения данных
-            StudentLastName.MaxLength = 50;
-            StudentName.MaxLength = 50;
+            StudentLastName.MaxLength   = 50;
+            StudentName.MaxLength       = 50;
             StudentPatronymic.MaxLength = 50;
-            StudentPhone.MaxLength = 11;
-            TeacherLastName.MaxLength = 50;
-            TeacherName.MaxLength = 50;
+            StudentPhone.MaxLength      = 11;
+            TeacherLastName.MaxLength   = 50;
+            TeacherName.MaxLength       = 50;
             TeacherPatronymic.MaxLength = 50;
-            TeacherPhone.MaxLength = 11;
-            GroupLabel.MaxLength = 50;
-            SubjectLabel.MaxLength = 50;
+            TeacherPhone.MaxLength      = 11;
+            GroupLabel.MaxLength        = 50;
+            SubjectLabel.MaxLength      = 50;
+            ExamLabel.MaxLength         = 50;
             //Загрузка данных в comboBox из DB
             instructionsGroup.GetTableGroup(GroupsSelection);
             instructionsGroup.GetTableGroup(GroupSelectionForSubject);
             instructionsTeacher.GetTableTeacher(TeacherSelectionForSubject);
             instructionsGroup.GetTableGroup(ChangeGroupSelection);
             instructionsGroup.GetTableGroup(JournalGroupComboBox);
+            instructionsGroup.GetTableGroup(ExamsGroupComboBox);
             //Установка переключателей по группам в журнале и экзамене
             JournalGroupComboBox.SelectedIndexChanged += JournalGroupComboBox_SelectedIndexChanged;
+            ExamsGroupComboBox.SelectedIndexChanged += ExamsGroupComboBox_SelectedIndexChanged;
+            //Фиксированные границы окна программы
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
         }
 
+        // Буффер подгрузки изображений для students/teachers
         public static Image ToImage(byte[] data)
         {
             if (data == null)
@@ -102,6 +105,9 @@ namespace CursedWork
 
         private void TableForStudent_CellClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex < 0 || e.RowIndex >= TableForStudent.Rows.Count)
+                return;
+
             try
             {
                 if (SQLConnect.Connections == null)
@@ -150,10 +156,9 @@ namespace CursedWork
                         MessageBox.Show("Номер должен начинаться с 89... !");
                     }
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    MessageBox.Show("Проверьте ввод данных");
-                    throw;
+                    MessageBox.Show($"Проверьте ввод данных\n{ex.Message}");
                 }
             }
             else
@@ -176,10 +181,6 @@ namespace CursedWork
 
         private void TableForStudent_MouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
-            //!!!!ВАЖНО!!!!
-            //ДОПОЛНИТЬ КОГДА БУДУТ ОПЕРАЦИИ НАД ЭКЗАМЕНАМИ,ЖУРНАЛОМ И ОЦЕНКАМИ
-            //ВО ИЗБЕЖАНИИ МЁРТВЫХ ДУШ И МУСОРА В ТАБЛИЦАХ
-
             // Проверка: клик не по заголовку и в пределах данных
             if (e.RowIndex < 0 || e.RowIndex >= TableForStudent.Rows.Count)
                 return;
@@ -262,8 +263,12 @@ namespace CursedWork
 
         private void TableForTeacher_CellClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex < 0 || e.RowIndex >= TableForTeacher.Rows.Count)
+                return;
+
             try
             {
+
                 if (SQLConnect.Connections == null)
                 {
                     SQLConnect.Connect();
@@ -312,10 +317,9 @@ namespace CursedWork
                         MessageBox.Show("Номер должен начинаться с 89... !");
                     }
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    MessageBox.Show("Проверьте ввод данных");
-                    throw;
+                    MessageBox.Show($"Проверьте ввод данных\n{ex.Message}");
                 }
             }
             else
@@ -338,10 +342,6 @@ namespace CursedWork
 
         private void TableForTeacher_MouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
-            //!!!!ВАЖНО!!!!
-            //ДОПОЛНИТЬ КОГДА БУДУТ ОПЕРАЦИИ НАД ЭКЗАМЕНАМИ,ЖУРНАЛОМ И ОЦЕНКАМИ
-            //ВО ИЗБЕЖАНИИ МЁРТВЫХ ДУШ И МУСОРА В ТАБЛИЦАХ
-
             // Проверка: клик не по заголовку и в пределах данных
             if (e.RowIndex < 0 || e.RowIndex >= TableForTeacher.Rows.Count)
                 return;
@@ -442,6 +442,9 @@ namespace CursedWork
 
         private void TableForGroup_CellClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex < 0 || e.RowIndex >= TableForGroup.Rows.Count)
+                return;
+
             try
             {
                 if (SQLConnect.Connections == null)
@@ -460,9 +463,9 @@ namespace CursedWork
 
                 SQLConnect.Connections.Close();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show("вне индекса");
                 SQLConnect.Connections.Close();
             }
         }
@@ -473,8 +476,11 @@ namespace CursedWork
             DeleteGroup.Enabled = false;
             CreateGroupButton.Enabled = false;
             GroupLabel.Enabled = false;
-            TableStudentsFromGroup.Enabled = false;
             buttonDelCancelGroup.Enabled = true;
+
+            TableStudentsFromGroup.Enabled = false;
+            ChangeStudentGroupButton.Enabled = false;
+
             TableForGroup.CellMouseClick += TableForGroup_MouseClick;
             GuideMessageLabel.Text = "* Нажмите на строку, которую хотите удалить    * Нажмите Отменить для отмены удаления";
             GuideMessageLabel.Visible = true;
@@ -526,7 +532,7 @@ namespace CursedWork
                 instructionsGroup.GetTableGroup(ChangeGroupSelection);
                 instructionsGroup.GetTableGroup(JournalGroupComboBox);
 
-                MessageBox.Show("Группа успешно удалёна!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Группа успешно удалена!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -540,6 +546,10 @@ namespace CursedWork
                 GroupLabel.Enabled = true;
                 TableStudentsFromGroup.Enabled = true;
                 buttonDelCancelGroup.Enabled = false;
+
+                TableStudentsFromGroup.Enabled = true;
+                ChangeStudentGroupButton.Enabled = true;
+
                 TableForGroup.CellMouseClick -= TableForGroup_MouseClick;
                 GuideMessageLabel.Text = "_empty";
                 GuideMessageLabel.Visible = false;
@@ -554,6 +564,10 @@ namespace CursedWork
             CreateGroupButton.Enabled = true;
             GroupLabel.Enabled = true;
             buttonDelCancelGroup.Enabled = false;
+
+            TableStudentsFromGroup.Enabled = true;
+            ChangeStudentGroupButton.Enabled = true;
+
             TableForGroup.CellMouseClick -= TableForGroup_MouseClick;
             GuideMessageLabel.Text = "_empty";
             GuideMessageLabel.Visible = false;
@@ -576,10 +590,9 @@ namespace CursedWork
                 GuideMessageLabel.Text = "Выберите группу и нажмите на ученика в таблице";
                 GuideMessageLabel.Visible = true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                MessageBox.Show("Что-то пошло не так!");
-                throw;
+                MessageBox.Show($"Что-то пошло не так!\n{ex.Message}");
             }
         }
 
@@ -652,6 +665,13 @@ namespace CursedWork
                 TableStudentsFromGroup.BackgroundColor = SystemColors.AppWorkspace;
 
                 instructionsGroup.GetStudentsFromGroupID(TableStudentsFromGroup, table_update_groupID);
+                if (table_update_journalID > 0)
+                {
+                    instructionsJournal.FillTableJournal(TableForJournal, table_update_journalID);
+                    instructionsStudent.FillTableStudent(TableForStudent);
+                    instructionsSubject.GetSubjectForJournal(SubjectSelectionForJournal, table_update_journalID);
+                    instructionsStudent.GetStudentForJournal(StudentSelectionForJournal, table_update_journalID);
+                }
 
                 TableStudentsFromGroup.CellMouseClick -= ChangeStudentGroup_MouseClick;
                 GuideMessageLabel.Text = "_empty";
@@ -691,10 +711,9 @@ namespace CursedWork
                     MessageBox.Show("Дисциплина успешно добавлена");
                     
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    MessageBox.Show("Проверьте ввод данных");
-                    throw;
+                    MessageBox.Show($"Проверьте ввод данных\n{ex.Message}");
                 }
             }
             else
@@ -744,7 +763,7 @@ namespace CursedWork
                 instructionsSubject.DeleteSubjectData(subjectId);
                 instructionsSubject.FillTableSubject(TableForSubject);
 
-                MessageBox.Show("Дисциплина успешно удалёна!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Дисциплина успешно удалена!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -818,10 +837,9 @@ namespace CursedWork
                 MessageBox.Show("Запись в журнале добавлена");
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                MessageBox.Show("Проверьте ввод данных");
-                throw;
+                MessageBox.Show($"Проверьте ввод данных\n{ex.Message}");
             }
         }
 
@@ -864,7 +882,7 @@ namespace CursedWork
                 instructionsJournal.DeleteJournalData(journalId);
                 instructionsJournal.FillTableJournal(TableForJournal, table_update_journalID);
 
-                MessageBox.Show("Строка успешно удалёна!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Строка успешно удалена!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -890,6 +908,291 @@ namespace CursedWork
             panelAddJournal.Enabled = true;
             buttonDelCancelJournal.Enabled = false;
             TableForJournal.CellMouseClick -= TableForJournal_MouseClick;
+            GuideMessageLabel.Text = "_empty";
+            GuideMessageLabel.Visible = false;
+        }
+
+        //
+        // Exams
+        //
+        private void ExamsGroupComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ExamsGroupComboBox.SelectedValue == null)
+                return;
+
+            object selectedValue = ExamsGroupComboBox.SelectedValue;
+            if (selectedValue == DBNull.Value)
+                return;
+
+            // отчистка содержимого таблицы с оценками при смене группы
+            TableForMarks.DataSource = null;
+
+            int groupId = Convert.ToInt32(selectedValue);
+            table_update_examsID = groupId;
+
+            instructionsExams.FillTableExams(TableForExams, groupId);
+            TableForExams.Columns[3].HeaderText = "Дисциплина";
+            TableForExams.Columns[4].HeaderText = "Тема";
+            TableForExams.Columns[5].HeaderText = "Дата";
+
+            instructionsSubject.GetSubjectForJournal(SubjectSelectionForExams, groupId);
+            instructionsStudent.GetStudentForJournal(StudentSelectionForMark, groupId);
+
+            panelAddExam.Enabled = true;
+            CreateExamButton.Enabled = true;
+            DeleteExam.Enabled = true;
+
+            panelAddMark.Enabled = false;
+            CreateMarkButton.Enabled = false;
+            DeleteMark.Enabled = false;
+            buttonDelCancelMark.Enabled = false;
+        }
+
+        private void TableForExams_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= TableForExams.Rows.Count)
+                return;
+
+            try
+            {
+                if (SQLConnect.Connections == null)
+                {
+                    SQLConnect.Connect();
+                }
+
+                string id = TableForExams.CurrentRow.Cells[0].Value.ToString();
+
+                instructionsExams.GetMarksFromExamsID(TableForMarks, id);
+                TableForMarks.Columns[1].HeaderText = "ФИО ученика";
+                TableForMarks.Columns[2].HeaderText = "Оценка";
+
+                table_update_marksID = Convert.ToInt32(id);
+                panelAddMark.Enabled = true;
+                CreateMarkButton.Enabled = true;
+                DeleteMark.Enabled = true;
+
+                SQLConnect.Connections.Close();
+            }
+            catch (Exception)
+            {
+                panelAddMark.Enabled = false;
+                CreateMarkButton.Enabled = false;
+                DeleteMark.Enabled = false;
+                buttonDelCancelMark.Enabled = false;
+
+                MessageBox.Show("вне индекса");
+                SQLConnect.Connections.Close();
+            }
+        }
+
+        
+
+        private void CreateExamButton_Click(object sender, EventArgs e)
+        {
+            if (ExamLabel.Text != "")
+            {
+                try
+                {
+                    instructionsExams.UploadInExam(SubjectSelectionForExams, DateOfExam, ExamLabel.Text);
+                    instructionsExams.FillTableExams(TableForExams, table_update_examsID);
+                    ExamLabel.Text = "";
+                    MessageBox.Show("Экзамен успешно добавлен");
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Проверьте ввод данных\n{ex.Message}");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Не все данные введены");
+            }
+        }
+
+        private void DeleteExam_Click(object sender, EventArgs e)
+        {
+            DeleteExam.Enabled = false;
+            DeleteMark.Enabled = false;
+            CreateExamButton.Enabled = false;
+            CreateMarkButton.Enabled = false;
+            panelAddExam.Enabled = false;
+            panelAddMark.Enabled = false;
+            buttonDelCancelExam.Enabled = true;
+            buttonDelCancelMark.Enabled = false;
+            TableForExams.CellMouseClick += TableForExams_MouseClick;
+            GuideMessageLabel.Text = "* Нажмите на строку зкамена, которую хотите удалить    * Нажмите Отменить для отмены удаления";
+            GuideMessageLabel.Visible = true;
+        }
+
+        private void TableForExams_MouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= TableForExams.Rows.Count)
+                return;
+
+            // Получаем строку
+            DataGridViewRow row = TableForExams.Rows[e.RowIndex];
+            if (row.Cells[0].Value == null || !int.TryParse(row.Cells[0].Value.ToString(), out int examId))
+            {
+                MessageBox.Show("Не удалось определить ID экзамена.");
+                return;
+            }
+
+            var result = MessageBox.Show(
+                "Вы уверены, что хотите удалить экзамен?",
+                "Подтверждение удаления",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                // Удаление из БД
+                instructionsExams.DeleteExamData(examId);
+                instructionsExams.FillTableExams(TableForExams, table_update_examsID);
+
+                TableForMarks.DataSource = null;
+
+                MessageBox.Show("Экзамен успешно удалён!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при удалении экзамена:\n{ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                DeleteExam.Enabled = true;
+                CreateExamButton.Enabled = true;
+                panelAddExam.Enabled = true;
+                TableForExams.CellMouseClick -= TableForExams_MouseClick;
+                GuideMessageLabel.Text = "_empty";
+                GuideMessageLabel.Visible = false;
+
+                buttonDelCancelExam.Enabled = false;
+            }
+
+        }
+
+        private void buttonDelCancelExam_Click(object sender, EventArgs e)
+        {
+            DeleteExam.Enabled = true;
+            CreateExamButton.Enabled = true;
+            panelAddExam.Enabled = true;
+            TableForExams.CellMouseClick -= TableForExams_MouseClick;
+            GuideMessageLabel.Text = "_empty";
+            GuideMessageLabel.Visible = false;
+
+            buttonDelCancelExam.Enabled = false;
+        }
+
+        //
+        // Marks
+        //
+        private void TableForMarks_CellClick(object sender, DataGridViewCellEventArgs e) {}
+
+        private void CreateMarkButton_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                instructionsMarks.UploadInMark(table_update_marksID, StudentSelectionForMark, MarkSelection);
+                instructionsExams.GetMarksFromExamsID(TableForMarks, table_update_marksID.ToString());
+
+                MessageBox.Show("Оценка успешно добавлена");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Проверьте ввод данных\n{ex.Message}");
+            }
+        }
+
+        private void DeleteMark_Click(object sender, EventArgs e)
+        {
+            ExamsGroupComboBox.Enabled = false;
+
+            DeleteExam.Enabled = false;
+            DeleteMark.Enabled = false;
+            CreateExamButton.Enabled = false;
+            CreateMarkButton.Enabled = false;
+            panelAddExam.Enabled = false;
+            panelAddMark.Enabled = false;
+            buttonDelCancelExam.Enabled = false;
+            buttonDelCancelMark.Enabled = true;
+            TableForExams.Enabled = false;
+            TableForMarks.CellMouseClick += TableForMarks_MouseClick;
+            GuideMessageLabel.Text = "* Нажмите на строку оценки, которую хотите удалить    * Нажмите Отменить для отмены удаления";
+            GuideMessageLabel.Visible = true;
+        }
+
+        private void TableForMarks_MouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= TableForMarks.Rows.Count)
+                return;
+
+            // Получаем строку
+            DataGridViewRow row = TableForMarks.Rows[e.RowIndex];
+            if (row.Cells[0].Value == null || !int.TryParse(row.Cells[0].Value.ToString(), out int markId))
+            {
+                MessageBox.Show("Не удалось определить ID оценки.");
+                return;
+            }
+
+            var result = MessageBox.Show(
+                "Вы уверены, что хотите удалить оценку?",
+                "Подтверждение удаления",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                // Удаление из БД
+                instructionsMarks.DeleteMarkData(markId);
+                instructionsExams.GetMarksFromExamsID(TableForMarks, table_update_marksID.ToString());
+
+                MessageBox.Show("Оценка успешно удалена!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при удалении оценки:\n{ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                ExamsGroupComboBox.Enabled = true;
+
+                DeleteExam.Enabled = true;
+                DeleteMark.Enabled = true;
+                CreateExamButton.Enabled = true;
+                CreateMarkButton.Enabled = true;
+                panelAddExam.Enabled = true;
+                panelAddMark.Enabled = true;
+                buttonDelCancelExam.Enabled = false;
+                buttonDelCancelMark.Enabled = false;
+                TableForExams.Enabled = true;
+                TableForMarks.CellMouseClick -= TableForMarks_MouseClick;
+                GuideMessageLabel.Text = "_empty";
+                GuideMessageLabel.Visible = false;
+            }
+
+        }
+
+        private void buttonDelCancelMark_Click(object sender, EventArgs e)
+        {
+            ExamsGroupComboBox.Enabled = true;
+
+            DeleteExam.Enabled = true;
+            DeleteMark.Enabled = true;
+            CreateExamButton.Enabled = true;
+            CreateMarkButton.Enabled = true;
+            panelAddExam.Enabled = true;
+            panelAddMark.Enabled = true;
+            buttonDelCancelExam.Enabled = false;
+            buttonDelCancelMark.Enabled = false;
+            TableForExams.Enabled = true;
+            TableForMarks.CellMouseClick -= TableForMarks_MouseClick;
             GuideMessageLabel.Text = "_empty";
             GuideMessageLabel.Visible = false;
         }

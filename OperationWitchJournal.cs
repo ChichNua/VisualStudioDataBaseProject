@@ -37,7 +37,7 @@ namespace CursedWork
             FbCommand GetTable = new FbCommand(@"
                 SELECT
                     j.ID,
-                    s.NAME || ' ' || s.LASTNAME || ' ' || s.PATRONYMIC AS STUDENT_FIO,
+                    s.LASTNAME || ' ' || s.NAME || ' ' || s.PATRONYMIC AS STUDENT_FIO,
                     subj.LABEL AS SUBJECT_NAME,
                     t.LASTNAME || ' ' || t.NAME || ' ' || t.PATRONYMIC AS TEACHER_FIO,
                     j.EVENT_DATE,
@@ -127,9 +127,9 @@ namespace CursedWork
         public void DeleteJournalData(int id)
         {
             SQLConnect.Connections.Open();
-            FbCommand DeleteStudent = new FbCommand($"delete from journal where journal.id = {id}", SQLConnect.Connections);
-            DeleteStudent.CommandType = CommandType.Text;
-            DeleteStudent.ExecuteNonQuery();
+            FbCommand Delete = new FbCommand($"delete from journal where journal.id = {id}", SQLConnect.Connections);
+            Delete.CommandType = CommandType.Text;
+            Delete.ExecuteNonQuery();
             SQLConnect.Connections.Close();
         }
     }

@@ -110,12 +110,42 @@ namespace CursedWork
 
         public void DeleteStudentData(int id_s) 
         {
-            // ДОПОЛНИТЬ, когда буду работать над таблицами журнала, оценок и экзаменов
+            CheckConnection();
+            SQLConnect.Connections.Open();
+            try
+            {
+                // Удаляем записи из MARKS
+                FbCommand deleteMarks = new FbCommand(
+                    "DELETE FROM MARKS WHERE STUDENT_ID = @studentId",
+                    SQLConnect.Connections);
+                deleteMarks.Parameters.AddWithValue("@studentId", id_s);
+                deleteMarks.ExecuteNonQuery();
+                
+                // Удаляем записи из JOURNAL
+                FbCommand deleteJournal = new FbCommand(
+                    "DELETE FROM JOURNAL WHERE STUDENT_ID = @studentId",
+                    SQLConnect.Connections);
+                deleteJournal.Parameters.AddWithValue("@studentId", id_s);
+                deleteJournal.ExecuteNonQuery();
+
+                // Удаляем студента
+                FbCommand deleteStudent = new FbCommand(
+                    "DELETE FROM STUDENTS WHERE ID = @studentId",
+                    SQLConnect.Connections);
+                deleteStudent.Parameters.AddWithValue("@studentId", id_s);
+                deleteStudent.ExecuteNonQuery();
+            }
+            finally
+            {
+                SQLConnect.Connections.Close();
+            }
+            /*
             SQLConnect.Connections.Open();
             FbCommand DeleteStudent = new FbCommand($"delete from students where students.id = {id_s}", SQLConnect.Connections);
             DeleteStudent.CommandType = CommandType.Text;
             DeleteStudent.ExecuteNonQuery();
             SQLConnect.Connections.Close();
+            */
         }
 
         public void GetStudentForJournal(ComboBox StudentSelectionForJournal, int groupId)
